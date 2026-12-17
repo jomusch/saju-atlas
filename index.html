@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f0e2">
+<title>일주별 월별 인물도감 · 내 일주 찾기</title>
+<meta name="description" content="60갑자 × 12월, 720칸에 담긴 인물 도감. 생년월일로 내 일주와 월지, 같은 칸에 든 인물까지 찾아봅니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="일주별 월별 인물도감">
+<meta property="og:title" content="일주별 월별 인물도감 · 내 일주 찾기">
+<meta property="og:description" content="60갑자 × 12월, 720칸에 담긴 인물 도감. 생년월일로 내 일주와 월지, 같은 칸에 든 인물까지 찾아봅니다.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="일주별 월별 인물도감 · 내 일주 찾기">
+<meta name="twitter:description" content="60갑자 × 12월, 720칸에 담긴 인물 도감. 생년월일로 내 일주를 찾아보세요.">
+<style>
+  :root{
+    --paper:#f7f0e2;
+    --paper-2:#efe5d2;
+    --paper-3:#e6d9c0;
+    --card:rgba(255,252,245,.62);
+    --ink:#231f19;
+    --ink-soft:#655c4f;
+    --ink-faint:#847a6b;
+    --line:rgba(74,58,38,.17);
+    --line-strong:rgba(74,58,38,.32);
+    --seal:#8f3527;
+    --seal-ink:#fff8f2;
+    --seal-soft:rgba(166,63,49,.10);
+    --shadow:0 1px 2px rgba(60,44,24,.07);
+    --mok:#2f6b58; --mok-ink:#ffffff;
+    --hwa:#c23a2c; --hwa-ink:#ffffff;
+    --to:#9a7327;  --to-ink:#ffffff;
+    --geum:#6f7580; --geum-ink:#ffffff;
+    --su:#2b3d63;  --su-ink:#ffffff;
+    --radius:9px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#14110d;
+      --paper-2:#1e1a14;
+      --paper-3:#272118;
+      --card:rgba(255,246,230,.05);
+      --ink:#ede4d3;
+      --ink-soft:#aa9e8b;
+      --ink-faint:#7d7364;
+      --line:rgba(237,228,211,.16);
+      --line-strong:rgba(237,228,211,.34);
+      --seal:#c05a45;
+      --seal-ink:#1a110e;
+      --seal-soft:rgba(207,106,82,.16);
+      --shadow:0 1px 2px rgba(0,0,0,.4);
+      --mok:#79c1a4; --mok-ink:#0e2019;
+      --hwa:#ef8271; --hwa-ink:#2a1210;
+      --to:#d5a95b;  --to-ink:#2b2008;
+      --geum:#c6cad2; --geum-ink:#25272b;
+      --su:#93abdb;  --su-ink:#101828;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{background:var(--paper);-webkit-text-size-adjust:100%}
+  body{
+    margin:0 auto;max-width:620px;min-height:100vh;min-height:100dvh;
+    color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+    font-size:15px;line-height:1.55;
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(130% 70% at 50% -10%, rgba(255,255,255,.55), rgba(255,255,255,0) 62%),
+      repeating-linear-gradient(0deg, rgba(120,95,60,.030) 0 1px, rgba(0,0,0,0) 1px 3px),
+      repeating-linear-gradient(90deg, rgba(120,95,60,.026) 0 1px, rgba(0,0,0,0) 1px 4px);
+    padding-bottom:calc(26px + env(safe-area-inset-bottom));
+    overflow-x:clip;
+  }
+  @media (prefers-color-scheme: dark){
+    body{background-image:
+      radial-gradient(130% 70% at 50% -10%, rgba(255,222,170,.06), rgba(0,0,0,0) 60%),
+      repeating-linear-gradient(0deg, rgba(255,232,200,.020) 0 1px, rgba(0,0,0,0) 1px 3px),
+      repeating-linear-gradient(90deg, rgba(255,232,200,.018) 0 1px, rgba(0,0,0,0) 1px 4px);}
+  }
+  ::selection{background:var(--seal-soft);color:var(--ink)}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+  em{font-style:normal}
+  h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.01em}
+  p{margin:0}
+  ul{margin:0;padding:0;list-style:none}
+  .num, .stat .num{font-family:'Bodoni Moda','Hahmlet',Georgia,serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:.01em}
+  .han{font-family:'Hahmlet','Noto Serif KR','Apple SD Gothic Neo',serif}
+
+  /* ---------- cover ---------- */
+  .cover{position:relative;padding:calc(env(safe-area-inset-top) + 26px) 20px 16px}
+  .cover::before{content:"";position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 16px);bottom:10px;border:1px solid var(--line);border-radius:4px;pointer-events:none}
+  .cover::after{content:"";position:absolute;left:20px;right:20px;top:calc(env(safe-area-inset-top) + 20px);bottom:14px;border:1px solid var(--line);border-radius:2px;pointer-events:none;opacity:.55}
+  .eyebrow{margin:0 0 8px;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint);font-weight:600}
+  .cover h1{font-family:'Hahmlet','Noto Serif KR',serif;font-size:clamp(23px,6.6vw,31px);line-height:1.24;letter-spacing:-.02em}
+  .byline{margin-top:7px;font-size:12px;color:var(--ink-soft);letter-spacing:.01em}
+  .seal{
+    position:absolute;top:calc(env(safe-area-inset-top) + 24px);right:22px;
+    width:42px;height:42px;display:grid;place-items:center;
+    background:var(--seal);color:var(--seal-ink);
+    font-family:'Hahmlet','Noto Serif KR',serif;font-size:23px;line-height:1;
+    border-radius:3px;transform:rotate(-5deg);opacity:.93;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.22), 0 1px 0 rgba(0,0,0,.12);
+  }
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:16px;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line)}
+  .stat{display:flex;flex-direction:column;gap:1px;padding:9px 2px 10px;border-right:1px solid var(--line);min-width:0}
+  .stat:last-child{border-right:0}
+  .stat .num{font-size:21px;line-height:1.15;color:var(--ink)}
+  .stat .lbl{font-size:10.5px;color:var(--ink-soft);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  button.stat{cursor:pointer}
+  button.stat .num{color:var(--seal)}
+  button.stat .lbl::after{content:" ›";color:var(--seal);font-weight:700}
+
+  /* ---------- search ---------- */
+  .searchbar{position:sticky;top:0;z-index:30;padding:9px 16px;background:var(--paper);border-bottom:1px solid var(--line)}
+  .searchbar::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;background:linear-gradient(to bottom,rgba(35,31,25,.07),rgba(35,31,25,0));pointer-events:none}
+  .field{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;transition:border-color .15s, box-shadow .15s}
+  .field:focus-within{border-color:var(--seal);box-shadow:0 0 0 3px var(--seal-soft)}
+  .field svg{flex:none;width:16px;height:16px;stroke:var(--ink-soft);fill:none;stroke-width:1.7;stroke-linecap:round}
+  .field input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:15px;color:var(--ink)}
+  .field input::placeholder{color:var(--ink-faint)}
+  .field input::-webkit-search-cancel-button,.field input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+  .field .clear{flex:none;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;color:var(--ink-soft);font-size:15px;line-height:1}
+
+  /* ---------- blocks ---------- */
+  main{padding:0 0 6px}
+  .block{padding:18px 16px 4px}
+  .block + .block{padding-top:22px}
+  .block-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:11px}
+  .block-head h2{font-family:'Hahmlet','Noto Serif KR',serif;font-size:17px;letter-spacing:-.01em}
+  .hint{font-size:11.5px;color:var(--ink-faint);white-space:nowrap}
+  .rule{height:1px;background:var(--line);margin:0 16px}
+  .back{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 2px;margin-bottom:10px;font-size:13px;color:var(--ink-soft)}
+  .back:active{opacity:.6}
+
+  /* ---------- stems ---------- */
+  .stem-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .stem-tile{display:flex;align-items:center;gap:10px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+  .stem-tile:active{transform:translateY(1px)}
+  .seal-glyph{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:4px;background:var(--c);color:var(--ci);font-family:'Hahmlet','Noto Serif KR',serif;font-size:21px;line-height:1;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.3), inset 0 0 0 3px transparent}
+  .seal-glyph.big{width:52px;height:52px;font-size:30px;border-radius:5px}
+  .stem-info{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+  .stem-name{font-family:'Hahmlet','Noto Serif KR',serif;font-size:14.5px;display:flex;align-items:baseline;gap:4px;white-space:nowrap}
+  .stem-name em{font-size:10px;color:var(--ink-faint);letter-spacing:.02em}
+  .stem-sub{font-size:10.5px;color:var(--ink-soft);white-space:nowrap}
+  .bar{display:block;height:2.5px;margin-top:3px;background:var(--line);border-radius:2px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--c);border-radius:2px}
+
+  /* element colour scoping */
+  .e-목{--c:var(--mok);--ci:var(--mok-ink)}
+  .e-화{--c:var(--hwa);--ci:var(--hwa-ink)}
+  .e-토{--c:var(--to);--ci:var(--to-ink)}
+  .e-금{--c:var(--geum);--ci:var(--geum-ink)}
+  .e-수{--c:var(--su);--ci:var(--su-ink)}
+
+  /* ---------- today ---------- */
+  .today{position:relative;padding:13px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .today::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--seal);opacity:.75}
+  .today-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .today-head .eyebrow{margin:0;font-size:9.5px;letter-spacing:.28em;color:var(--seal)}
+  .reroll{font-size:11.5px;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;min-height:26px}
+  .reroll:active{background:var(--paper-2)}
+  .today-name{font-family:'Hahmlet','Noto Serif KR',serif;font-size:22px;line-height:1.25;letter-spacing:-.01em}
+  .today-path{margin-top:3px;font-size:12.5px;color:var(--ink-soft)}
+  .today-path b{color:var(--ink);font-weight:600}
+  .today-same{margin-top:7px;font-size:12px;color:var(--ink-soft)}
+  .today-open{margin-top:9px;display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--seal);font-weight:600;min-height:30px}
+
+  /* ---------- stem view ---------- */
+  .stem-head{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+  .stem-head h2{font-family:'Hahmlet','Noto Serif KR',serif;font-size:20px;display:flex;align-items:baseline;gap:6px}
+  .stem-head h2 em{font-size:11px;color:var(--ink-faint);letter-spacing:.06em}
+  .stem-head p{margin-top:2px;font-size:12px;color:var(--ink-soft)}
+  .juju-grid{display:grid;grid-template-columns:1fr;gap:8px}
+  .juju-card{display:flex;align-items:center;gap:11px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+  .juju-card:active{transform:translateY(1px)}
+  .juju-glyph{flex:none;font-family:'Hahmlet','Noto Serif KR',serif;font-size:17px;line-height:1;color:var(--c);letter-spacing:.02em;width:42px}
+  .juju-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+  .juju-name{font-size:13.5px;display:flex;align-items:baseline;gap:6px}
+  .juju-name em{font-size:11px;color:var(--ink-faint);font-weight:400}
+  .dots{display:grid;grid-template-columns:repeat(12,1fr);gap:2px}
+  .dots i{display:block;height:5px;border-radius:1px;background:var(--line-strong);opacity:.45}
+  .dots i.on{background:var(--c);opacity:1}
+  .juju-meta{flex:none;font-size:11px;color:var(--ink-soft);font-family:'Bodoni Moda',Georgia,serif;letter-spacing:.02em}
+
+  /* ---------- juju view ---------- */
+  .juju-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:12px}
+  .juju-head h2{font-family:'Hahmlet','Noto Serif KR',serif;font-size:23px;line-height:1.2}
+  .juju-head h2 span{color:var(--c);font-size:22px;margin-right:6px}
+  .juju-head p{margin-top:3px;font-size:12px;color:var(--ink-soft)}
+  .plate{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:0 0 14px}
+  .plate button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0 5px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2);min-width:0}
+  .plate button .ph{font-family:'Hahmlet','Noto Serif KR',serif;font-size:14px;line-height:1.15}
+  .plate button .pc{font-family:'Bodoni Moda',Georgia,serif;font-size:9.5px;color:var(--ink-faint);line-height:1.1}
+  .plate button.filled{border-color:var(--c);background:color-mix(in srgb, var(--c) 12%, var(--paper-2))}
+  .plate button.filled .ph{color:var(--c)}
+  .plate button.empty{border-style:dashed}
+  .plate button.empty .ph{color:var(--ink-faint);opacity:.6}
+  @supports not (background: color-mix(in srgb, red 10%, white)){ .plate button.filled{background:var(--paper-3)} }
+
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 0 13px;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper-2)}
+  .seg button{padding:7px 4px;text-align:center;font-size:12.5px;color:var(--ink-soft);min-height:34px}
+  .seg button.on{background:var(--ink);color:var(--paper);font-weight:600}
+  .slot-list{display:grid;grid-template-columns:1fr;gap:8px}
+  .slot{scroll-margin-top:66px;padding:9px 11px 10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+  .slot.is-empty{background:transparent;border-style:dashed;padding:8px 11px}
+  .slot-head{display:flex;align-items:center;gap:7px;min-width:0}
+  .slot-head .br{flex:none;width:22px;height:22px;display:grid;place-items:center;border-radius:3px;border:1px solid var(--line-strong);font-family:'Hahmlet','Noto Serif KR',serif;font-size:12.5px;line-height:1;color:var(--ink-soft)}
+  .slot.is-filled .br{border-color:var(--c);color:var(--c);background:color-mix(in srgb, var(--c) 10%, transparent)}
+  @supports not (background: color-mix(in srgb, red 10%, white)){ .slot.is-filled .br{background:var(--paper-2)} }
+  .slot-head .mon{font-size:12.5px;font-weight:600;letter-spacing:-.01em}
+  .slot-head .geuk{font-size:11.5px;color:var(--ink-soft);display:flex;align-items:baseline;gap:3px;min-width:0;overflow:hidden}
+  .slot-head .geuk em{font-family:'Hahmlet','Noto Serif KR',serif;font-size:10px;color:var(--ink-faint);letter-spacing:.02em;white-space:nowrap}
+  .slot-head .cnt{margin-left:auto;flex:none;font-size:10.5px;color:var(--ink-faint)}
+  .slot-head .cnt.zero{color:var(--ink-faint);opacity:.8}
+  .note{display:inline-flex;align-items:center;gap:3px;margin-top:6px;padding:2px 6px;border-radius:3px;background:var(--seal-soft);color:var(--seal);font-size:10.5px;font-weight:600}
+  .people{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .person{display:inline-flex;align-items:center;gap:3px;padding:3.5px 8px;border:1px solid var(--line);border-radius:5px;background:var(--paper-2);font-size:13px;line-height:1.35;min-height:27px}
+  .person:active{background:var(--paper-3)}
+  .person .eq{color:var(--ink-faint);font-size:11px;margin:0 1px}
+  .person.twin{border-color:var(--seal);background:var(--seal-soft);color:var(--seal)}
+  .person.twin .eq{color:var(--seal);opacity:.75}
+  .tw-tag{margin-left:3px;padding:1px 4px;border-radius:2px;background:var(--seal);color:var(--seal-ink);font-size:8.5px;letter-spacing:.02em;line-height:1.4;font-weight:700}
+  .empty-note{padding:14px 2px 6px;font-size:12.5px;color:var(--ink-faint);text-align:center}
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  .steps button{display:flex;flex-direction:column;gap:1px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);min-width:0}
+  .steps button:last-child{text-align:right}
+  .steps .k{font-size:10px;color:var(--ink-faint);letter-spacing:.06em}
+  .steps .v{font-family:'Hahmlet','Noto Serif KR',serif;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ---------- search results ---------- */
+  .res-group{margin-top:16px}
+  .res-group:first-child{margin-top:6px}
+  .res-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:7px}
+  .res-head h3{font-family:'Hahmlet','Noto Serif KR',serif;font-size:13px;letter-spacing:.02em}
+  .res-head span{font-size:11px;color:var(--ink-faint)}
+  .res-list{display:grid;grid-template-columns:1fr;gap:6px}
+  .res{display:block;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+  .res:active{background:var(--paper-2)}
+  .res .r1{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .res .rname{font-weight:600;font-size:14px}
+  .res .rname mark{background:var(--seal-soft);color:inherit;border-radius:2px;padding:0 1px}
+  .res .rpath{font-size:11.5px;color:var(--ink-soft);display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;margin-top:2px}
+  .res .rpath .jh{font-family:'Hahmlet','Noto Serif KR',serif;color:var(--ink);font-size:11.5px}
+  .res .rshare{font-size:11.5px;color:var(--ink-faint);margin-top:3px}
+  .res .badge{display:inline-flex;align-items:center;padding:1px 5px;border-radius:3px;background:var(--seal);color:var(--seal-ink);font-size:9px;font-weight:700;letter-spacing:.02em}
+  .res .stemchip{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border:1px solid var(--c);color:var(--c);border-radius:999px;font-size:11px;font-weight:600}
+  .more{width:100%;margin-top:8px;padding:9px;border:1px dashed var(--line-strong);border-radius:var(--radius);font-size:12px;color:var(--ink-soft);text-align:center}
+  .nothing{padding:30px 8px;text-align:center;color:var(--ink-faint);font-size:13px}
+  .nothing b{display:block;color:var(--ink-soft);font-size:14px;margin-bottom:4px;font-weight:600}
+
+  /* ---------- gaps ---------- */
+  .gap-row{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);margin-bottom:7px}
+  .gap-row .gh{font-family:'Hahmlet','Noto Serif KR',serif;font-size:15px;color:var(--c);width:40px;flex:none}
+  .gap-body{min-width:0}
+  .gap-top{display:flex;align-items:baseline;gap:6px;font-size:13px}
+  .gap-top em{font-size:10.5px;color:var(--ink-faint)}
+  .gap-months{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+  .gap-months span{font-size:10.5px;color:var(--seal);border:1px solid var(--seal);border-radius:3px;padding:0 4px;line-height:1.7;opacity:.85}
+  .gap-sum{margin:2px 0 12px;font-size:12px;color:var(--ink-soft);line-height:1.7}
+
+  /* ---------- about ---------- */
+  .about{margin-top:6px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden}
+  .about summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;font-size:13px;cursor:pointer;min-height:42px}
+  .about summary::-webkit-details-marker{display:none}
+  .about summary::after{content:"+";color:var(--ink-faint);font-size:15px;line-height:1}
+  .about[open] summary::after{content:"−"}
+  .about .body{padding:0 13px 12px;font-size:12.5px;color:var(--ink-soft);line-height:1.7}
+  .about .body p+p{margin-top:7px}
+  .about a{color:var(--seal);text-decoration:underline;text-underline-offset:2px}
+  .footer{padding:22px 16px 8px;text-align:center;font-size:11px;color:var(--ink-faint);line-height:1.8}
+
+  /* ---------- sheet ---------- */
+  .sheet-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+  .sheet-wrap[hidden]{display:none}
+  .backdrop{position:absolute;inset:0;background:rgba(24,18,10,.42);backdrop-filter:blur(1px);animation:fade .18s ease-out}
+  .sheet{position:relative;width:100%;max-width:620px;background:var(--paper);border-top:1px solid var(--line-strong);border-radius:16px 16px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.18);animation:rise .22s cubic-bezier(.2,.8,.3,1)}
+  @keyframes rise{from{transform:translateY(14px);opacity:.6}to{transform:none;opacity:1}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @media (prefers-reduced-motion: reduce){.sheet,.backdrop{animation:none}}
+  .sheet-grip{width:36px;height:4px;border-radius:2px;background:var(--line-strong);margin:0 auto 12px}
+  .sheet .s-name{font-family:'Hahmlet','Noto Serif KR',serif;font-size:24px;line-height:1.25}
+  .sheet .s-path{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:13px;color:var(--ink-soft);flex-wrap:wrap}
+  .sheet .s-path .jh{font-family:'Hahmlet','Noto Serif KR',serif;color:var(--ink);font-size:15px}
+  .sheet .s-block{margin-top:14px}
+  .sheet .s-label{font-size:10px;letter-spacing:.16em;color:var(--ink-faint);font-weight:600;margin-bottom:6px}
+  .sheet .s-actions{display:flex;gap:8px;margin-top:16px}
+  .sheet .s-actions button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line-strong);font-size:13.5px;text-align:center}
+  .sheet .s-actions .primary{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:600}
+  .sheet .s-note{font-size:11.5px;color:var(--ink-faint);margin-top:10px;line-height:1.6}
+
+  @media (hover:hover){
+    .stem-tile:hover,.juju-card:hover,.res:hover,.gap-row:hover{border-color:var(--line-strong);background:var(--paper-2)}
+    .person:hover{background:var(--paper-3)}
+    .person.twin:hover{background:var(--seal-soft)}
+    .reroll:hover{border-color:var(--seal);color:var(--seal)}
+    .plate button:hover{border-color:var(--line-strong)}
+    .about summary:hover{background:var(--paper-2)}
+    .today-open:hover,.back:hover{text-decoration:underline}
+  }
+  :focus-visible{outline:2px solid var(--seal);outline-offset:2px;border-radius:4px}
+
+  /* ---------- wide ---------- */
+  @media (min-width:760px){
+    html[data-wide] body{max-width:940px;font-size:15.5px}
+    html[data-wide] .stem-grid{grid-template-columns:repeat(3,1fr)}
+    html[data-wide] .juju-grid{grid-template-columns:1fr 1fr}
+    html[data-wide] .slot-list{grid-template-columns:1fr 1fr}
+    html[data-wide] .cover{padding-left:34px;padding-right:34px}
+    html[data-wide] .block{padding-left:30px;padding-right:30px}
+    html[data-wide] .searchbar{padding-left:30px;padding-right:30px}
+    html[data-wide] .plate{grid-template-columns:repeat(12,1fr)}
+    html[data-wide] .home-cols{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start;padding:0 30px}
+    html[data-wide] .home-cols > .block{padding-left:0;padding-right:0}
+    html[data-wide] .home-cols > div > .block{padding-left:0;padding-right:0}
+    html[data-wide] .home-cols > div > .block:first-child{padding-top:0}
+    html[data-wide] .res-list{grid-template-columns:1fr 1fr}
+    html[data-wide] .sheet{max-width:600px;border-radius:16px;margin-bottom:28px;border:1px solid var(--line-strong)}
+    html[data-wide] .sheet-wrap{align-items:center}
+  }
+
+  /* ---------- 탭 · 내 일주 찾기 ---------- */
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 16px;padding:4px;background:var(--paper-2);border:1px solid var(--line);border-radius:999px}
+  .tabs button{display:flex;align-items:center;justify-content:center;min-height:34px;padding:0 6px;border-radius:999px;font-size:12.5px;color:var(--ink-soft);letter-spacing:-.01em}
+  .tabs button.on{background:var(--ink);color:var(--paper);font-weight:600}
+  .tabs button:active{opacity:.75}
+
+  .my-cta{display:flex;align-items:center;gap:11px;width:100%;margin-top:14px;padding:11px 12px;border:1px solid var(--line-strong);border-left:3px solid var(--seal);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+  .my-cta .g{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:4px;background:var(--seal);color:var(--seal-ink);font-family:'Hahmlet','Noto Serif KR',serif;font-size:20px;line-height:1;box-shadow:inset 0 0 0 2px rgba(255,255,255,.22)}
+  .my-cta .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .my-cta .t b{font-family:'Hahmlet','Noto Serif KR',serif;font-size:14.5px;letter-spacing:-.01em}
+  .my-cta .t span{font-size:11px;color:var(--ink-soft)}
+  .my-cta .arr{flex:none;color:var(--seal);font-weight:700;font-size:15px}
+  .my-cta:active{transform:translateY(1px)}
+
+  .my-hero{padding-top:16px}
+  .my-hero .eyebrow{color:var(--seal);margin-bottom:6px}
+  .my-title{font-family:'Hahmlet','Noto Serif KR',serif;font-size:17px;line-height:1.5;letter-spacing:-.015em}
+  .my-title .han{color:var(--seal)}
+  .my-today{margin-top:7px;font-size:11.5px;color:var(--ink-soft)}
+  .my-today b{color:var(--ink);font-weight:600}
+
+  .pick-card{padding:12px 12px 11px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+  .pick-row{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:7px;margin-bottom:8px}
+  .pick-row.two{grid-template-columns:1.5fr 1fr}
+  .pick-row label{display:flex;flex-direction:column;gap:3px;font-size:10px;letter-spacing:.05em;color:var(--ink-faint);min-width:0}
+  .pick-row label em{font-style:normal;color:var(--seal);opacity:.9;letter-spacing:0}
+  .pick-row select{
+    width:100%;min-height:42px;padding:6px 24px 6px 9px;border:1px solid var(--line);border-radius:7px;
+    background-color:var(--paper-2);color:var(--ink);font:inherit;font-size:14px;
+    -webkit-appearance:none;appearance:none;appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23847a6b' stroke-width='1.4' stroke-linecap='round'/></svg>");
+    background-repeat:no-repeat;background-position:right 9px center;
+  }
+  .pick-row select:focus{outline:none;border-color:var(--seal);box-shadow:0 0 0 3px var(--seal-soft)}
+  .go-btn{display:block;width:100%;min-height:46px;margin-top:3px;border-radius:9px;background:var(--seal);color:var(--seal-ink);font-size:14.5px;font-weight:700;text-align:center;letter-spacing:.01em;box-shadow:0 1px 0 rgba(0,0,0,.10)}
+  .go-btn:active{transform:translateY(1px);opacity:.92}
+  .pick-note{margin-top:7px;font-size:10.5px;color:var(--ink-faint);text-align:center;line-height:1.5}
+
+  .res-card{position:relative;padding:16px 15px 14px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+  .res-card::before{content:"";position:absolute;left:5px;right:5px;top:5px;bottom:5px;border:1px solid var(--line);border-radius:4px;pointer-events:none;opacity:.5}
+  .res-head{display:flex;align-items:center;gap:13px}
+  .res-glyph{flex:none;font-size:33px;line-height:1;color:var(--c);letter-spacing:.03em}
+  .res-name{font-family:'Hahmlet','Noto Serif KR',serif;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+  .res-sub{margin-top:3px;font-size:11.5px;color:var(--ink-soft)}
+  .res-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+  .rbadge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border:1px solid var(--c);color:var(--c);border-radius:999px;font-size:11.5px;font-weight:600;background:var(--paper-2)}
+  .rbadge em{font-family:'Hahmlet','Noto Serif KR',serif;font-style:normal;font-size:10px;opacity:.8}
+  .rbadge.plain{border-color:var(--line-strong);color:var(--ink-soft);background:none;font-weight:500}
+  .term-line{margin-top:11px;font-size:12.5px;line-height:1.7;color:var(--ink-soft)}
+  .term-line b{color:var(--ink);font-weight:600}
+  .notice{margin-top:9px;padding:8px 10px;border-radius:7px;background:var(--seal-soft);color:var(--seal);font-size:11.5px;line-height:1.6}
+  .notice b{font-weight:700}
+  .notice.yaja{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  .notice.yaja button{align-self:flex-start;padding:0 11px;min-height:28px;border:1px solid var(--seal);border-radius:999px;font-size:11px;font-weight:600;color:var(--seal)}
+
+  .mchips{display:flex;flex-wrap:wrap;gap:6px}
+  .mchip{display:inline-flex;align-items:center;gap:5px;padding:0 10px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--paper-2);font-size:12.5px;color:var(--ink-soft)}
+  .mchip .han{font-family:'Hahmlet','Noto Serif KR',serif;font-size:13px;color:var(--ink)}
+  .mchip.on{border-color:var(--seal);background:var(--seal-soft);color:var(--seal);font-weight:700}
+  .mchip.on .han{color:var(--seal)}
+  .mchip:active{background:var(--paper-3)}
+  .wide-btn{display:block;width:100%;margin-top:10px;min-height:44px;padding:0 12px;border:1px solid var(--line-strong);border-radius:9px;background:var(--card);font-size:13px;text-align:center;color:var(--ink)}
+  .wide-btn:active{background:var(--paper-2)}
+  .res-foot{display:flex;justify-content:center;margin-top:6px}
+  .link-btn{padding:8px;font-size:12px;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
+
+  .funnel{display:grid;gap:8px}
+  .funnel a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 14px;border-radius:9px;font-size:13px;font-weight:600;text-decoration:none;text-align:center;line-height:1.35}
+  .funnel a.primary{background:var(--seal);color:var(--seal-ink);border:1px solid var(--seal)}
+  .funnel a.ghost{border:1px solid var(--line-strong);color:var(--ink);background:var(--card)}
+  .funnel a:active{opacity:.9}
+  .funnel-note{margin-top:8px;font-size:11px;color:var(--ink-faint);line-height:1.65}
+
+  @media (min-width:760px){
+    html[data-wide] .tabs{margin-left:30px;margin-right:30px}
+    html[data-wide] .my-cols{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;align-items:start;padding:0 30px}
+    html[data-wide] .my-cols > .block{padding-left:0;padding-right:0}
+    html[data-wide] .my-cols > .block:last-child{padding-top:18px}
+    html[data-wide] .my-hero{padding-left:30px;padding-right:30px}
+    html[data-wide] .res-glyph{font-size:38px}
+    html[data-wide] .funnel{grid-template-columns:1fr 1fr}
+    html[data-wide] .funnel-note{grid-column:1 / -1}
+  }
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="seal" aria-hidden="true">鑑</div>
+  <p class="eyebrow">命理 · 人物圖鑑</p>
+  <h1>일주별 월별<br>인물도감</h1>
+  <p class="byline">토르의 인물도감 · 60갑자 × 12월</p>
+  <div class="stats" role="group" aria-label="수록 현황">
+    <div class="stat"><span class="num" id="statPeople">—</span><span class="lbl">수록 인물</span></div>
+    <div class="stat"><span class="num" id="statFilled">—</span><span class="lbl">채운 칸 / 720</span></div>
+    <button class="stat" type="button" data-act="gaps"><span class="num" id="statEmpty">—</span><span class="lbl">빈칸 찾기</span></button>
+  </div>
+  <button class="my-cta" type="button" data-act="tab-my">
+    <span class="g han" aria-hidden="true">命</span>
+    <span class="t"><b>내 일주 찾기</b><span>생년월일로 일주·월지, 같은 칸의 인물까지</span></span>
+    <span class="arr" aria-hidden="true">›</span>
+  </button>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="화면 선택">
+  <button type="button" id="tabAtlas" class="on" role="tab" aria-selected="true" data-act="tab-home">인물도감</button>
+  <button type="button" id="tabMy" role="tab" aria-selected="false" data-act="tab-my">내 일주 찾기</button>
+</nav>
+
+<div class="searchbar">
+  <label class="field">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20.5 20.5"/></svg>
+    <input id="q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="이름 · 일주 · 격국 (예: 아이유, 갑자, 정인격)" aria-label="인물·일주·격국 검색">
+    <button class="clear" type="button" data-act="clear-q" aria-label="검색어 지우기" hidden>×</button>
+  </label>
+</div>
+
+<main id="view"></main>
+
+<section class="block" id="staticFunnel" hidden>
+  <div class="funnel">
+    <a class="primary" href="https://www.postype.com/@sajusam">🔮 이 일주, 2027 정미년 운세 · 1:1 상담 보기</a>
+    <a class="ghost" href="https://m.blog.naver.com/taeyjn">📖 토르의 인물도감 블로그 더 보기</a>
+  </div>
+  <p class="funnel-note">2027 정미년(丁未)은 내 일주의 천간·지지와 만나는 해라, 같은 일주라도 흐름이 달라집니다.</p>
+</section>
+
+<div class="footer" id="footer">수록 인물 1,396명 · 720칸 중 607칸<br>원문 <a href="https://m.blog.naver.com/taeyjn/224398871604" style="color:var(--seal);text-decoration:underline">토르의 인물도감</a>의 표기를 그대로 옮겼습니다.</div>
+
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="backdrop" data-act="close-sheet"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName" id="sheet"></div>
+</div>
+
+<script>
+/* ===================================================================
+   만세력 계산 핵심 (순수 함수 · DOM 없음 · 외부 요청 없음)
+   ─ 일주(60갑자): 그레고리력 날짜 → 율리우스일(JDN) → (JDN + 49) % 60
+   ─ 월지: 태양 겉보기 황경(VSOP87D 축약 + 장동 + 광행차)으로 12절(節)의
+           순간을 풀어 배정. 입춘=인월 … 소한=축월. 시각은 모두 한국 표준시.
+   =================================================================== */
+var SAJU = (function () {
+  var STEM = '갑을병정무기경신임계';
+  var BR = '자축인묘진사오미신유술해';
+  var STEM_H = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+  var BR_H = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+  var ANIMAL = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];
+  var ELEM_OF_STEM = ['목', '목', '화', '화', '토', '토', '금', '금', '수', '수'];
+  var ELEM_OF_BR = ['수', '토', '목', '목', '토', '화', '화', '토', '금', '금', '토', '수'];
+  var PI = Math.PI, D2R = PI / 180;
+
+  /* 12절(節) — 월지를 바꾸는 절기. [이름, 한자, 태양황경, 기준 양력 월, 기준 일] */
+  var JEOL = [
+    ['소한', '小寒', 285, 1, 6],    /* → 축월 */
+    ['입춘', '立春', 315, 2, 4],    /* → 인월 */
+    ['경칩', '驚蟄', 345, 3, 6],    /* → 묘월 */
+    ['청명', '淸明', 15, 4, 5],     /* → 진월 */
+    ['입하', '立夏', 45, 5, 6],     /* → 사월 */
+    ['망종', '芒種', 75, 6, 6],     /* → 오월 */
+    ['소서', '小暑', 105, 7, 7],    /* → 미월 */
+    ['입추', '立秋', 135, 8, 8],    /* → 신월 */
+    ['백로', '白露', 165, 9, 8],    /* → 유월 */
+    ['한로', '寒露', 195, 10, 8],   /* → 술월 */
+    ['입동', '立冬', 225, 11, 7],   /* → 해월 */
+    ['대설', '大雪', 255, 12, 7]    /* → 자월 */
+  ];
+  /* 12중기(中氣) — 월지는 바꾸지 않지만 함께 보여 준다 */
+  var JUNGKI = [
+    ['대한', '大寒', 300, 1, 20], ['우수', '雨水', 330, 2, 19],
+    ['춘분', '春分', 0, 3, 21],   ['곡우', '穀雨', 30, 4, 20],
+    ['소만', '小滿', 60, 5, 21],  ['하지', '夏至', 90, 6, 21],
+    ['대서', '大暑', 120, 7, 23], ['처서', '處暑', 150, 8, 23],
+    ['추분', '秋分', 180, 9, 23], ['상강', '霜降', 210, 10, 23],
+    ['소설', '小雪', 240, 11, 22],['동지', '冬至', 270, 12, 22]
+  ];
+
+  /* --- VSOP87D 지구 황경(L)·거리(R) 축약 계열 (IMCCE 원자료, 1e-7 rad 이하 절단) --- */
+  var VSOP_L = [
+    [0,1.75347045673,0,0,0.03341656456,4.66925680417,6283.07584999,0.00034894275,4.62610241759,12566.1517,3.417571e-05,2.82886579606,3.523118349,3.497056e-05,2.74411800971,5753.3848849,3.135896e-05,3.62767041758,77713.7714681,2.676218e-05,4.41808351397,7860.41939244,2.342687e-05,6.13516237631,3930.20969622,1.273166e-05,2.03709655772,529.690965095,1.324292e-05,0.74246356352,11506.7697698,1.199167e-05,1.10962944315,1577.34354245,8.57223e-06,3.50849156957,398.149003408,7.79786e-06,1.17882652114,5223.6939198,9.9025e-06,5.23268129594,5884.92684658,7.53141e-06,2.53339053818,5507.55323867,5.05264e-06,4.58292563052,18849.22755,4.92379e-06,4.20506639861,775.522611324,2.84125e-06,1.89869034186,796.298006816,2.4281e-06,0.34481140906,5486.77784318,3.17087e-06,5.84901952218,11790.6290887,2.71039e-06,0.31488607649,10977.0788047,2.0616e-06,4.80646606059,2544.31441988,2.05385e-06,1.86947813692,5573.14280143,2.02261e-06,2.45767795458,6069.77675455,1.26184e-06,1.0830263021,20.7753954924,1.55516e-06,0.83306073807,213.299095438,1.02851e-06,0.63599846727,4694.00295471,1.01724e-06,4.26679821365,7.1135470008,9.9206e-07,6.20992940258,2146.16541648,1.32212e-06,3.41118275555,2942.46342329,8.5128e-07,1.29870743025,6275.96230299,7.4651e-07,1.75508916159,5088.62883977,1.01895e-06,0.97569221824,15720.8387849,8.4711e-07,3.67080093025,71430.6956181,7.3547e-07,4.67926565481,801.820931124,7.3874e-07,3.50319443167,3154.6870849,7.8756e-07,3.03698313141,12036.4607349,7.9637e-07,1.807913307,17260.1546547,8.5803e-07,5.98322631256,161000.685738,5.6963e-07,2.78430398043,6286.59896834,6.1148e-07,1.81839811024,7084.89678112,6.9627e-07,0.83297596966,9437.76293489,5.6116e-07,4.38694880779,14143.4952424,6.2449e-07,3.97763880587,8827.39026987,5.1145e-07,0.28306864501,5856.47765912,5.5577e-07,3.47006009062,6279.55273164,4.1036e-07,5.36817351402,8429.24126647,5.1605e-07,1.33282746983,1748.01641307,5.1992e-07,0.18914945834,12139.5535091,4.9e-07,0.48735065033,1194.44701022,3.92e-07,6.16832995016,10447.3878396,3.5566e-07,1.77597314691,6812.76681509,3.677e-07,6.04133859347,10213.2855462,3.6596e-07,2.56955238628,1059.38193019,3.3291e-07,0.59309499459,17789.8456198,3.5954e-07,1.70876111898,2352.86615377,4.0938e-07,2.39850881707,19651.0484811,3.0047e-07,2.73975123935,1349.86740966,3.0412e-07,0.44294464135,83996.8473181,2.3663e-07,0.48473567763,8031.09226306,2.3574e-07,2.06527720049,3340.6124267,2.4738e-07,0.21484762138,3.5904286518,2.5352e-07,3.16470953405,4690.47983636,2.282e-07,5.22197888032,4705.73230754,2.1419e-07,1.42563735525,16730.4636896,2.03e-07,0.37133792946,283.859318865],
+    [1,6283.31966747,0,0,0.00206058863,2.67823455584,6283.07584999,4.30343e-05,2.63512650414,12566.1517,4.25264e-06,1.59046980729,3.523118349],
+    [2,0.0005291887,0,0,8.719837e-05,1.07209665242,6283.07584999],
+  ];
+  var VSOP_R = [
+    [0,1.00013988799,0,0,0.01670699626,3.09846350771,6283.07584999,0.00013956023,3.0552460962,12566.1517],
+    [1,0.00103018608,1.10748969588,6283.07584999],
+  ];
+
+  function series(arr, T) {
+    var tot = 0;
+    for (var k = 0; k < arr.length; k++) {
+      var a = arr[k], s = 0;
+      for (var i = 1; i < a.length; i += 3) s += a[i] * Math.cos(a[i + 1] + a[i + 2] * T);
+      tot += s * Math.pow(T, a[0]);
+    }
+    return tot;
+  }
+
+  /* ---------- 날짜 ↔ 율리우스일 ---------- */
+  function jdn(y, m, d) {             /* 그 날 정오의 JDN (정수) */
+    var a = Math.floor((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3;
+    return d + Math.floor((153 * mm + 2) / 5) + 365 * yy +
+      Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+  }
+  function ymd(j) {                   /* JDN(정오) → [y, m, d] */
+    var a = j + 32044, b = Math.floor((4 * a + 3) / 146097),
+      c = a - Math.floor(146097 * b / 4), d = Math.floor((4 * c + 3) / 1461),
+      e = c - Math.floor(1461 * d / 4), m = Math.floor((5 * e + 2) / 153);
+    return [100 * b + d - 4800 + Math.floor(m / 10),
+      m + 3 - 12 * Math.floor(m / 10), e - Math.floor((153 * m + 2) / 5) + 1];
+  }
+  function jdKST(y, m, d, hh, mm) {   /* 한국 표준시(UTC+9) → JD */
+    return jdn(y, m, d) + ((hh || 0) + (mm || 0) / 60 - 9 - 12) / 24;
+  }
+  function kstOf(jd) {                /* JD → 한국 표준시 {y,m,d,hh,mm,ss} */
+    var k = jd + 9 / 24;
+    var z = Math.floor(k + 0.5), f = k + 0.5 - z;   /* 0 = 정오, 0.5 = 자정 */
+    var date = ymd(z);
+    var secs = Math.round(f * 86400);
+    if (secs >= 86400) { secs -= 86400; date = ymd(z + 1); }
+    return { y: date[0], m: date[1], d: date[2],
+      hh: Math.floor(secs / 3600), mm: Math.floor(secs / 60) % 60, ss: secs % 60 };
+  }
+
+  /* ---------- 태양 겉보기 황경 (도) ---------- */
+  function sunLong(jd) {
+    var Tv = (jd - 2451545.0) / 365250.0;   /* VSOP87: 율리우스 천년 */
+    var T = (jd - 2451545.0) / 36525.0;     /* 장동: 율리우스 세기 */
+    var theta = (series(VSOP_L, Tv) * 180 / PI + 180) % 360;   /* 지구 황경 + 180° */
+    var R = series(VSOP_R, Tv);
+    var om = 125.04452 - 1934.136261 * T;                    /* 달 승교점 황경 */
+    var Ls = 280.4665 + 36000.7698 * T;                      /* 태양 평균황경 */
+    var Lm = 218.3165 + 481267.8813 * T;                     /* 달 평균황경 */
+    var dpsi = (-17.20 * Math.sin(om * D2R) - 1.32 * Math.sin(2 * Ls * D2R)
+      - 0.23 * Math.sin(2 * Lm * D2R) + 0.21 * Math.sin(2 * om * D2R)) / 3600; /* 장동 */
+    var lam = theta - 0.09033 / 3600 + dpsi - 20.4898 / 3600 / R;             /* FK5 + 광행차 */
+    return ((lam % 360) + 360) % 360;
+  }
+
+  /* 목표 황경이 되는 순간의 JD (근사 시점에서 뉴턴 반복) */
+  function solveTerm(target, jd0) {
+    var t = jd0, d = 0;
+    for (var i = 0; i < 10; i++) {
+      d = ((target - sunLong(t) + 540) % 360) - 180;
+      t += d / 0.9856473;
+      if (Math.abs(d) < 1e-9) break;
+    }
+    return t;
+  }
+  function termObj(name, han, target, year, mm, dd, branch) {
+    var jd = solveTerm(target, jdKST(year, mm, dd, 12, 0));
+    var k = kstOf(jd);
+    return { name: name, han: han, jd: jd, y: k.y, m: k.m, d: k.d,
+      hh: k.hh, mm: k.mm, ss: k.ss, branch: branch || null };
+  }
+  function jeolOfYear(year) {
+    return JEOL.map(function (t, k) {
+      return termObj(t[0], t[1], t[2], year, t[3], t[4], BR.charAt((k + 1) % 12));
+    });
+  }
+  function jungkiOfYear(year) {
+    return JUNGKI.map(function (t) {
+      return termObj(t[0], t[1], t[2], year, t[3], t[4]);
+    });
+  }
+  function termsOfYear(year) {
+    var all = jeolOfYear(year).concat(jungkiOfYear(year));
+    all.sort(function (a, b) { return a.jd - b.jd; });
+    return all;
+  }
+
+  /* ---------- 일주 ---------- */
+  function dayIndex(y, m, d) { return ((jdn(y, m, d) + 49) % 60 + 60) % 60; }
+  function pillar(idx) {
+    return {
+      i: idx, s: idx % 10, b: idx % 12,
+      stem: STEM.charAt(idx % 10), branch: BR.charAt(idx % 12),
+      stemH: STEM_H[idx % 10], branchH: BR_H[idx % 12],
+      name: STEM.charAt(idx % 10) + BR.charAt(idx % 12) + '일주',
+      han: STEM_H[idx % 10] + BR_H[idx % 12],
+      elem: ELEM_OF_STEM[idx % 10], elemBr: ELEM_OF_BR[idx % 12],
+      animal: ANIMAL[idx % 12]
+    };
+  }
+  function yearIndex(y) { return (((y - 4) % 60) + 60) % 60; }
+
+  /* ---------- 월지 ---------- */
+  var TL = {};
+  function timeline(year) {
+    if (TL[year]) return TL[year];
+    var out = [];
+    [year - 1, year, year + 1].forEach(function (y) {
+      jeolOfYear(y).forEach(function (t) { out.push(t); });
+    });
+    out.sort(function (a, b) { return a.jd - b.jd; });
+    TL[year] = out;
+    return out;
+  }
+  /* jd 시점의 월지, 그 달이 시작된 절기, 다음 절기 */
+  function monthAt(year, jd) {
+    var tl = timeline(year), idx = 0;
+    for (var i = 0; i < tl.length; i++) { if (tl[i].jd <= jd) idx = i; else break; }
+    return { branch: tl[idx].branch, term: tl[idx], next: tl[idx + 1] || null };
+  }
+
+  /* ---------- 통합 계산 ----------
+     birth = {y, m, d, hh: (-1이면 시각 모름), mm} */
+  function calc(birth) {
+    var y = birth.y, m = birth.m, d = birth.d;
+    var known = birth.hh != null && birth.hh >= 0;
+    var jd = known ? jdKST(y, m, d, birth.hh, birth.mm || 0) : jdKST(y, m, d, 12, 0);
+
+    var ma = monthAt(y, jd);
+    var toPrev = Math.abs(jd - ma.term.jd);
+    var toNext = ma.next ? Math.abs(ma.next.jd - jd) : 99;
+    var nearest = Math.min(toPrev, toNext);
+    function onSameDay(k) { return !!k && k.y === y && k.m === m && k.d === d; }
+
+    var ipchun = jeolOfYear(y)[1];
+    var yp = pillar(yearIndex(jd >= ipchun.jd ? y : y - 1));
+
+    return {
+      knownTime: known, jd: jd,
+      day: pillar(dayIndex(y, m, d)),
+      month: ma.branch, term: ma.term, next: ma.next,
+      prevTerm: ma.term,
+      nearestDays: nearest,
+      boundary: nearest <= 1,                 /* ±1일 = 절기 경계일 */
+      termOnBirthday: onSameDay(ma.term) || onSameDay(ma.next),
+      year: yp,
+      ipchun: ipchun
+    };
+  }
+
+  return {
+    STEM: STEM, BR: BR, STEM_H: STEM_H, BR_H: BR_H, ANIMAL: ANIMAL,
+    ELEM_OF_STEM: ELEM_OF_STEM, ELEM_OF_BR: ELEM_OF_BR, JEOL: JEOL, JUNGKI: JUNGKI,
+    jdn: jdn, ymd: ymd, jdKST: jdKST, kstOf: kstOf, sunLong: sunLong, solveTerm: solveTerm,
+    jeolOfYear: jeolOfYear, jungkiOfYear: jungkiOfYear, termsOfYear: termsOfYear,
+    timeline: timeline, monthAt: monthAt,
+    dayIndex: dayIndex, pillar: pillar, yearIndex: yearIndex, calc: calc
+  };
+})();
+
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var D = {"stems":[{"s":"갑","e":"목","count":153,"stated":153,"jujus":["갑자일주","갑인일주","갑진일주","갑오일주","갑신일주","갑술일주"]},{"s":"을","e":"목","count":150,"stated":150,"jujus":["을축일주","을묘일주","을사일주","을미일주","을유일주","을해일주"]},{"s":"병","e":"화","count":154,"stated":154,"jujus":["병자일주","병인일주","병진일주","병오일주","병신일주","병술일주"]},{"s":"정","e":"화","count":148,"stated":149,"jujus":["정축일주","정유일주","정묘일주","정사일주","정해일주","정미일주"]},{"s":"무","e":"토","count":119,"stated":119,"jujus":["무자일주","무인일주","무진일주","무오일주","무신일주","무술일주"]},{"s":"기","e":"토","count":135,"stated":137,"jujus":["기축일주","기묘일주","기사일주","기미일주","기유일주","기해일주"]},{"s":"경","e":"금","count":126,"stated":127,"jujus":["경자일주","경인일주","경진일주","경오일주","경신일주","경술일주"]},{"s":"신","e":"금","count":152,"stated":152,"jujus":["신축일주","신묘일주","신사일주","신미일주","신유일주","신해일주"]},{"s":"임","e":"수","count":135,"stated":134,"jujus":["임자일주","임인일주","임진일주","임오일주","임신일주","임술일주"]},{"s":"계","e":"수","count":124,"stated":124,"jujus":["계축일주","계묘일주","계사일주","계미일주","계유일주","계해일주"]}],"jujus":[{"n":"갑자일주","s":"갑","b":"자","e":"목","count":31,"stated":31,"months":{"자":{"g":"정인격","n":"","p":[["윈터"],["이반지하"]]},"축":{"g":"정재격","n":"","p":[["김나라"],["챌미"],["곽선희","이준영"],["버지니아 울프"],["양홍원"]]},"인":{"g":"건록격","n":"","p":[["올리비아 로드리고"],["코린 베일리 레이"]]},"묘":{"g":"월겁격","n":"","p":[["수주"],["이해리(다비치)"],["윤마치"]]},"진":{"g":"편재격","n":"","p":[["김이나"],["SAAY"],["이설"]]},"사":{"g":"식신격","n":"","p":[]},"오":{"g":"상관격","n":"","p":[["이재용"],["다혜(베스티)"]]},"미":{"g":"정재격","n":"","p":[["그레타 거윅"],["정은경"]]},"신":{"g":"편관격","n":"","p":[["엄정화"],["전진"],["조보아"]]},"유":{"g":"정관격","n":"","p":[["안도 다다오"],["킴닥스"],["빈지노"],["정상훈"]]},"술":{"g":"편재격","n":"","p":[["닝닝"],["김병훈"]]},"해":{"g":"편인격","n":"","p":[["조수미"],["호프탈라"]]}}},{"n":"갑인일주","s":"갑","b":"인","e":"목","count":24,"stated":23,"months":{"자":{"g":"정인격","n":"","p":[["홍진경"],["에릭(더보이즈)"],["이탁수"]]},"축":{"g":"정재격","n":"","p":[["도훈(TWS 투어스)"]]},"인":{"g":"건록격","n":"","p":[["박신혜","강소라"],["김미경"]]},"묘":{"g":"월겁격","n":"","p":[["故 설리"]]},"진":{"g":"편재격","n":"","p":[["임수향"],["성시경"],["윤하","이관희"],["이창호"]]},"사":{"g":"식신격","n":"","p":[["탱로그"],["조성진"]]},"오":{"g":"상관격","n":"","p":[]},"미":{"g":"정재격","n":"","p":[]},"신":{"g":"편관격","n":"","p":[["휴닝카이"],["조나인","카즈하"]]},"유":{"g":"정관격","n":"","p":[["조나단 앤더슨"],["베르나르 베르베르"]]},"술":{"g":"편재격","n":"","p":[["김나경(트리플에스)"]]},"해":{"g":"편인격","n":"","p":[["진(BTS)"],["제이블랙"],["브리트니 스피어스"]]}}},{"n":"갑진일주","s":"갑","b":"진","e":"목","count":24,"stated":25,"months":{"자":{"g":"정인격","n":"","p":[["박경림"]]},"축":{"g":"정재격","n":"","p":[["우찬"]]},"인":{"g":"건록격","n":"","p":[["태현(TXT 투바투)","지성(NCT)","안세영(배드민턴)"],["김진경(모델)"],["카밀라 카베요"]]},"묘":{"g":"월겁격","n":"","p":[]},"진":{"g":"편재격","n":"","p":[["박재범"],["뱀뱀(갓세븐)"],["크리스틴 스튜어트"]]},"사":{"g":"식신격","n":"","p":[["해린(뉴진스)"],["페이커"],["원이(리센느)"]]},"오":{"g":"상관격","n":"","p":[["세븐하이"],["문소리"],["이길여"],["요가소년"]]},"미":{"g":"정재격","n":"","p":[]},"신":{"g":"편관격","n":"","p":[]},"유":{"g":"정관격","n":"","p":[["허윤진(르세라핌)"],["로살리아"],["성해은"]]},"술":{"g":"편재격","n":"","p":[["헨리"]]},"해":{"g":"편인격","n":"","p":[["송혜교"],["리즈(아이브)"],["아델라"]]}}},{"n":"갑오일주","s":"갑","b":"오","e":"목","count":23,"stated":23,"months":{"자":{"g":"정인격","n":"","p":[["지수(블랙핑크)","설현"],["한진(TWS 투어스)"],["에이나(하츠투하츠)"],["이성우(크라잉넛)"]]},"축":{"g":"정재격","n":"","p":[["손예진"],["미쓰라"]]},"인":{"g":"건록격","n":"","p":[]},"묘":{"g":"월겁격","n":"","p":[["전소영"],["그레타 리"],["하리무"]]},"진":{"g":"편재격","n":"","p":[]},"사":{"g":"식신격","n":"","p":[["방민아"],["우효광"]]},"오":{"g":"상관격","n":"","p":[["김희선"]]},"미":{"g":"정재격","n":"","p":[["이연복 셰프"]]},"신":{"g":"편관격","n":"","p":[["함서희"]]},"유":{"g":"정관격","n":"","p":[["요지 야마모토"],["엘 캐피탄(장이정)"],["김종민"]]},"술":{"g":"편재격","n":"","p":[["박현지"],["챤미나"],["아이비"],["김윤주(옥상달빛)"]]},"해":{"g":"편인격","n":"","p":[["허미진"]]}}},{"n":"갑신일주","s":"갑","b":"신","e":"목","count":29,"stated":29,"months":{"자":{"g":"정인격","n":"","p":[["유해진"]]},"축":{"g":"정재격","n":"","p":[["유승민"],["윤단비(영화감독)"],["수사샤"]]},"인":{"g":"건록격","n":"","p":[["로제"],["권또또"],["키이라 나이틀리"]]},"묘":{"g":"월겁격","n":"","p":[["정재민(심의관)"]]},"진":{"g":"편재격","n":"","p":[["지지 하디드"]]},"사":{"g":"식신격","n":"","p":[["예지(ITZY)"],["함연지"],["강수지"]]},"오":{"g":"상관격","n":"","p":[["일론 머스크"],["백은별"],["故 김규현 주무관"]]},"미":{"g":"정재격","n":"","p":[["장하오"],["PH-1"]]},"신":{"g":"편관격","n":"","p":[["최소라"],["닛몰캐쉬"],["카일리 제너"],["코타로 후쿠마"]]},"유":{"g":"정관격","n":"","p":[["최예나"],["도영서"],["권희송(늑우)"],["사치코무어"]]},"술":{"g":"편재격","n":"","p":[["장윤주"],["가인학생(예랑가랑)"],["신유(투어스)"]]},"해":{"g":"편인격","n":"","p":[["故 김종희 회장"]]}}},{"n":"갑술일주","s":"갑","b":"술","e":"목","count":22,"stated":22,"months":{"자":{"g":"정인격","n":"","p":[["영케이"]]},"축":{"g":"정재격","n":"","p":[["지효(트와이스)"]]},"인":{"g":"건록격","n":"","p":[["최화정"],["김효진"],["장기하"]]},"묘":{"g":"월겁격","n":"","p":[["윤호(에이티즈)"]]},"진":{"g":"편재격","n":"","p":[]},"사":{"g":"식신격","n":"","p":[]},"오":{"g":"상관격","n":"","p":[["소희(원더걸스)"],["송윤아"],["박천휴"],["페기구"]]},"미":{"g":"정재격","n":"","p":[["우즈","서재로36"],["고세구(이세계아이돌)"]]},"신":{"g":"편관격","n":"","p":[["밀라 쿠니스"],["정현(농구선수)"]]},"유":{"g":"정관격","n":"","p":[["이승빈"]]},"술":{"g":"편재격","n":"","p":[["변우석"],["에피"]]},"해":{"g":"편인격","n":"","p":[["홍은영(만화가)"],["이동화(후화후화)"],["조수영(티비조씨)"],["마틴 스코세이지"]]}}},{"n":"을축일주","s":"을","b":"축","e":"목","count":27,"stated":27,"months":{"자":{"g":"편인격","n":"","p":[["INJI"],["니키 미나즈"],["이서인(과천꿀수박)"]]},"축":{"g":"편재격","n":"","p":[["킴학스"],["신예은"]]},"인":{"g":"월겁격","n":"","p":[["허경환"]]},"묘":{"g":"건록격","n":"","p":[["올리비아 딘","탄수안"],["신보라"],["사쿠라(르세라핌)"],["이돈호(변호사)"]]},"진":{"g":"정재격","n":"","p":[["셜리 맥클레인"],["다니엘(뉴진스)"],["강주은"]]},"사":{"g":"상관격","n":"","p":[["황소윤"],["여에스더"],["고토게 코요하루(귀멸의 칼날 작가)"]]},"오":{"g":"식신격","n":"","p":[["윤두준"]]},"미":{"g":"편재격","n":"","p":[["gotoyo(토마토맛)"],["정몽진(KCC)"]]},"신":{"g":"정관격","n":"","p":[["데본 아오키"],["마돈나"],["김아영(전 아나운서)"]]},"유":{"g":"편관격","n":"","p":[]},"술":{"g":"정재격","n":"","p":[["엠마 스톤"],["소지섭"]]},"해":{"g":"정인격","n":"","p":[["최태원"],["아담 슈토크하우젠"]]}}},{"n":"을묘일주","s":"을","b":"묘","e":"목","count":26,"stated":26,"months":{"자":{"g":"편인격","n":"","p":[["애니 레녹스"],["빌리 아일리시"],["허지웅"]]},"축":{"g":"편재격","n":"","p":[["짐 캐리"],["이서진"]]},"인":{"g":"월겁격","n":"","p":[["지성"]]},"묘":{"g":"건록격","n":"","p":[["안현모","서동주","손준호"],["한고은"]]},"진":{"g":"정재격","n":"","p":[["문근영"]]},"사":{"g":"상관격","n":"","p":[["규진(NMIXX)"],["영재(TWS)"]]},"오":{"g":"식신격","n":"","p":[["지창욱"],["니콜 키드먼"]]},"미":{"g":"편재격","n":"","p":[["화사"],["효정"],["이슬아"],["이브 생 로랑"]]},"신":{"g":"정관격","n":"","p":[["김프로"],["왕페이"],["장기용"]]},"유":{"g":"편관격","n":"","p":[["마가렛 록우드"]]},"술":{"g":"정재격","n":"","p":[["염혜란"]]},"해":{"g":"정인격","n":"","p":[["릭 오웬스"],["류이서"]]}}},{"n":"을사일주","s":"을","b":"사","e":"목","count":26,"stated":25,"months":{"자":{"g":"편인격","n":"","p":[["기태영"]]},"축":{"g":"편재격","n":"","p":[["보리"]]},"인":{"g":"월겁격","n":"","p":[["리한나"],["최미나수"],["오아(A20 LITE)"],["원현주"]]},"묘":{"g":"건록격","n":"","p":[["이원주(이재용 딸)"],["후덕죽 셰프"]]},"진":{"g":"정재격","n":"","p":[["Laufey","채영"]]},"사":{"g":"상관격","n":"","p":[["김무열"],["강유미"]]},"오":{"g":"식신격","n":"","p":[["임선애(영화감독)"]]},"미":{"g":"편재격","n":"","p":[["이유미","테일러 러셀"]]},"신":{"g":"정관격","n":"","p":[["지디"],["전소연"],["이혜숙"]]},"유":{"g":"편관격","n":"","p":[["신세하"],["조매력"],["이솔(키키)"]]},"술":{"g":"정재격","n":"","p":[["오히라 미쓰요"],["서인국"],["츄"]]},"해":{"g":"정인격","n":"","p":[["안나(미야오)"],["신기루"]]}}},{"n":"을미일주","s":"을","b":"미","e":"목","count":30,"stated":30,"months":{"자":{"g":"편인격","n":"","p":[]},"축":{"g":"편재격","n":"","p":[["효진초이","세희123(DJ키세와)"],["이솜"],["아윤(A2O LITE)"]]},"인":{"g":"월겁격","n":"","p":[["롤로 주아이"],["오영환(전 국회의원)"]]},"묘":{"g":"건록격","n":"","p":[["허휘수"],["장나라"]]},"진":{"g":"정재격","n":"","p":[["스티브 예"],["유지태"]]},"사":{"g":"상관격","n":"","p":[["윤아"]]},"오":{"g":"식신격","n":"","p":[["다이애나 비"],["조원선"],["곽상빈"],["이수만"],["심달기"]]},"미":{"g":"편재격","n":"","p":[["신세경"],["노정의"],["손석희"],["조아람"]]},"신":{"g":"정관격","n":"","p":[["코코 샤넬"],["이은성"],["김민하"],["쫀득"]]},"유":{"g":"편관격","n":"","p":[["가을(IVE)"],["장항준"],["리안"]]},"술":{"g":"정재격","n":"","p":[["수은(토마토맛)"],["송소희"],["김봉진(배달의민족)"]]},"해":{"g":"정인격","n":"","p":[]}}},{"n":"을유일주","s":"을","b":"유","e":"목","count":24,"stated":24,"months":{"자":{"g":"편인격","n":"","p":[["루시갱"]]},"축":{"g":"편재격","n":"","p":[["구광모"]]},"인":{"g":"월겁격","n":"","p":[["마동석"]]},"묘":{"g":"건록격","n":"","p":[]},"진":{"g":"정재격","n":"","p":[]},"사":{"g":"상관격","n":"","p":[["선민"],["엠마 체임벌린"],["조쉬 오코너"]]},"오":{"g":"식신격","n":"","p":[["로이킴"],["밀레나"],["최성은"],["손웅정"]]},"미":{"g":"편재격","n":"","p":[["손흥민"],["조정은(뮤지컬배우)"],["노상현"],["홍라희"]]},"신":{"g":"정관격","n":"","p":[["비욘세"],["두아 리파"],["미미미누"]]},"유":{"g":"편관격","n":"","p":[["효연"],["에이미"]]},"술":{"g":"정재격","n":"","p":[["도자 캣"],["최수연(네이버)"],["성빈"]]},"해":{"g":"정인격","n":"","p":[["김영하","이민진(파친코 작가)"]]}}},{"n":"을해일주","s":"을","b":"해","e":"목","count":17,"stated":17,"months":{"자":{"g":"편인격","n":"","p":[["김성철"]]},"축":{"g":"편재격","n":"","p":[["슈카월드"],["샤이보이 토비"]]},"인":{"g":"월겁격","n":"","p":[["타일러 더 크리에이터"]]},"묘":{"g":"건록격","n":"","p":[["시피카"],["문희준"],["범규(TXT)"]]},"진":{"g":"정재격","n":"","p":[["라뮤끄"],["아현(베이비몬스터)"]]},"사":{"g":"상관격","n":"","p":[["써니"],["서장훈"],["임라라"]]},"오":{"g":"식신격","n":"","p":[["고레에다 히로카즈"]]},"미":{"g":"편재격","n":"","p":[]},"신":{"g":"정관격","n":"","p":[["재재"]]},"유":{"g":"편관격","n":"","p":[["김대호"]]},"술":{"g":"정재격","n":"","p":[["임성한"]]},"해":{"g":"정인격","n":"","p":[["엘라(미야오)"]]}}},{"n":"병자일주","s":"병","b":"자","e":"화","count":26,"stated":26,"months":{"자":{"g":"정관격","n":"","p":[["추웡"]]},"축":{"g":"상관격","n":"","p":[["이동진"]]},"인":{"g":"편인격","n":"","p":[["차지연"],["청하"]]},"묘":{"g":"정인격","n":"","p":[["마이키 매디슨"],["정형돈"],["찰리박"]]},"진":{"g":"식신격","n":"","p":[["유하(하츠투하츠)","혜린(트리플에스)"],["안은진"],["아사(베이비몬스터)"],["웨스 앤더슨"]]},"사":{"g":"건록격","n":"","p":[]},"오":{"g":"월겁격","n":"","p":[["로렌스 그라프"]]},"미":{"g":"상관격","n":"","p":[["추성훈","김병만","이창호(바둑기사)"],["커제(바둑기사)"],["양자경"],["폴가르 유디트(체스)"],["신소율"]]},"신":{"g":"편재격","n":"","p":[["혜린(EXID)"]]},"유":{"g":"정재격","n":"","p":[["필릭스"]]},"술":{"g":"식신격","n":"","p":[]},"해":{"g":"편관격","n":"","p":[["에릭남"],["캘빈 클라인"],["김은정"],["주우재"]]}}},{"n":"병인일주","s":"병","b":"인","e":"화","count":25,"stated":25,"months":{"자":{"g":"정관격","n":"","p":[["최유진(TXT의 육아일기)"],["스티븐 스필버그"]]},"축":{"g":"상관격","n":"","p":[["진돌"]]},"인":{"g":"편인격","n":"","p":[["이홍기"],["손석구"],["조셉 고든레빗"]]},"묘":{"g":"정인격","n":"","p":[["故 쿠사마 야요이"]]},"진":{"g":"식신격","n":"","p":[["수인(미야오)"],["레오제이"],["다니엘 시저"]]},"사":{"g":"건록격","n":"","p":[["다영"],["이브"],["유이진"],["강형욱"]]},"오":{"g":"월겁격","n":"","p":[["혜리"],["232"]]},"미":{"g":"상관격","n":"","p":[]},"신":{"g":"편재격","n":"","p":[["장현승"],["윤보미"],["백종원"],["케빈 오"],["라우브"]]},"유":{"g":"정재격","n":"","p":[["오은영"],["김혜자"],["제시 아이젠버그"]]},"술":{"g":"식신격","n":"","p":[["서강준"]]},"해":{"g":"편관격","n":"","p":[]}}},{"n":"병진일주","s":"병","b":"진","e":"화","count":29,"stated":29,"months":{"자":{"g":"정관격","n":"","p":[["유나(ITZY)"],["김유현"]]},"축":{"g":"상관격","n":"","p":[["이영애"],["송해나"],["아멜리아 디몰든버그"]]},"인":{"g":"편인격","n":"","p":[["이상화"],["이상우"],["로버트 카다시안"],["예리"],["왕세윤(스웨덴세탁소)"]]},"묘":{"g":"정인격","n":"","p":[["릴서"],["카르멘(하츠투하츠)"],["지훈(투어스)"],["Nyane Lebajoa"],["임성균"]]},"진":{"g":"식신격","n":"","p":[["이수현(악동뮤지션)"],["대성"]]},"사":{"g":"건록격","n":"","p":[]},"오":{"g":"월겁격","n":"","p":[["프리다 칼로"]]},"미":{"g":"상관격","n":"","p":[["예빈(다이아)","리오 하워드"],["공파리파"],["임은정(검사)"]]},"신":{"g":"편재격","n":"","p":[["썸머썸머"],["이숙연(대법관)"]]},"유":{"g":"정재격","n":"","p":[["나연(트와이스)","바다(댄서)"],["김구라"]]},"술":{"g":"식신격","n":"","p":[]},"해":{"g":"편관격","n":"","p":[["박지현"],["사쿠야"]]}}},{"n":"병오일주","s":"병","b":"오","e":"화","count":32,"stated":32,"months":{"자":{"g":"정관격","n":"","p":[["곽정은"],["박윤식(크라잉넛)"]]},"축":{"g":"상관격","n":"","p":[["정유미"],["송지우"],["주동우"],["호시노 겐"],["남태유","손영하","키쿠치 타케루"]]},"인":{"g":"편인격","n":"","p":[["수영","후디"],["유발 하라리"]]},"묘":{"g":"정인격","n":"","p":[["박정아"]]},"진":{"g":"식신격","n":"","p":[["윤지영"],["손열음"],["성동일"],["구름"]]},"사":{"g":"건록격","n":"","p":[["빅나티"],["유네린"],["탬탬버린"],["김시아"]]},"오":{"g":"월겁격","n":"","p":[]},"미":{"g":"상관격","n":"","p":[["홍영기"],["사이먼 베이커"],["산드라 오"],["라도"]]},"신":{"g":"편재격","n":"","p":[["정국"],["신원호 PD"],["정유정"],["리에하타"]]},"유":{"g":"정재격","n":"","p":[]},"술":{"g":"식신격","n":"","p":[["전효성"]]},"해":{"g":"편관격","n":"","p":[["루시 리우"],["찰리 푸스"]]}}},{"n":"병신일주","s":"병","b":"신","e":"화","count":20,"stated":20,"months":{"자":{"g":"정관격","n":"","p":[["제인"],["아녹 야이"]]},"축":{"g":"상관격","n":"","p":[["강동원"],["김윤경"],["햄튜브"]]},"인":{"g":"편인격","n":"","p":[["최은영"],["세븐틴 버논"]]},"묘":{"g":"정인격","n":"","p":[["하누"],["하준맘"],["아인슈타인"],["빈센트 반 고흐"],["김혜화"]]},"진":{"g":"식신격","n":"","p":[["라다(A20 LITE)"]]},"사":{"g":"건록격","n":"","p":[]},"오":{"g":"월겁격","n":"","p":[["칸예 웨스트"]]},"미":{"g":"상관격","n":"","p":[["허성범"],["타블로"],["김승화"]]},"신":{"g":"편재격","n":"","p":[]},"유":{"g":"정재격","n":"","p":[["키"]]},"술":{"g":"식신격","n":"","p":[]},"해":{"g":"편관격","n":"","p":[["베리타시움"],["심수빈"]]}}},{"n":"병술일주","s":"병","b":"술","e":"화","count":22,"stated":22,"months":{"자":{"g":"정관격","n":"","p":[["이지영강사"]]},"축":{"g":"상관격","n":"","p":[["진기주"]]},"인":{"g":"편인격","n":"","p":[["고현정"],["저스틴 비버"],["이서(IVE)"]]},"묘":{"g":"정인격","n":"","p":[["정해인"]]},"진":{"g":"식신격","n":"","p":[["우왁굳"],["가리 카스파로프(체스)"],["오펜하이머"],["변정수"]]},"사":{"g":"건록격","n":"","p":[["민지(뉴진스)"],["이수혁"],["핫펠트"],["최혜성(유튜버)"],["메르시(A2O LITE)"]]},"오":{"g":"월겁격","n":"","p":[["미요시 아야카"]]},"미":{"g":"상관격","n":"","p":[["조앤 K. 롤링"],["마크(NCT)"],["립제이"]]},"신":{"g":"편재격","n":"","p":[]},"유":{"g":"정재격","n":"","p":[["데이빗 커퍼필드(마술사)"],["수애"]]},"술":{"g":"식신격","n":"","p":[["유라"]]},"해":{"g":"편관격","n":"","p":[]}}},{"n":"정축일주","s":"정","b":"축","e":"화","count":24,"stated":24,"months":{"자":{"g":"편관격","n":"","p":[["송하빈"]]},"축":{"g":"식신격","n":"","p":[["햄지"]]},"인":{"g":"정인격","n":"","p":[["송하예"],["에디슨"]]},"묘":{"g":"편인격","n":"","p":[]},"진":{"g":"상관격","n":"","p":[["정샘물"],["하니(EXID)"]]},"사":{"g":"월겁격","n":"","p":[["손숙"],["킬리언 머피"]]},"오":{"g":"건록격","n":"","p":[["문복희"],["故 정세영 회장"]]},"미":{"g":"식신격","n":"","p":[["김우빈"]]},"신":{"g":"정재격","n":"","p":[["안유진"],["유재석"],["김재화"]]},"유":{"g":"편재격","n":"","p":[["셀린 송"],["비비"],["김유정"],["이주헌(리센느 대표)"],["윤가이"]]},"술":{"g":"상관격","n":"","p":[["지민(BTS)"]]},"해":{"g":"정관격","n":"","p":[["신아로미"],["레나테 레인스베"],["주은(하츠투하츠)"],["정채연"]]}}},{"n":"정유일주","s":"정","b":"유","e":"화","count":32,"stated":32,"months":{"자":{"g":"편관격","n":"","p":[["밀라 요보비치"]]},"축":{"g":"식신격","n":"","p":[["김은희"],["팝핀현준"]]},"인":{"g":"정인격","n":"","p":[["서현진"],["NCT 정우"]]},"묘":{"g":"편인격","n":"","p":[["노홍철"],["류혜영"]]},"진":{"g":"상관격","n":"","p":[["조민지"],["쯔양"],["나영석"],["남상미"]]},"사":{"g":"월겁격","n":"","p":[["아이유"],["정재승"]]},"오":{"g":"건록격","n":"","p":[["모니카"],["와이즈 블러드","아라가키 유이"],["히로세 스즈"]]},"미":{"g":"식신격","n":"","p":[]},"신":{"g":"정재격","n":"","p":[["김세정"]]},"유":{"g":"편재격","n":"","p":[["유현준"],["판빙빙"],["엠버"]]},"술":{"g":"상관격","n":"","p":[["박나래"],["틸다 스윈튼"],["안영미"],["김서형"],["임종언"],["안나 윈투어"],["브랜든 수 후","아키나","한나 외베리"]]},"해":{"g":"정관격","n":"","p":[["함수현"],["수빈(TXT)"]]}}},{"n":"정묘일주","s":"정","b":"묘","e":"화","count":19,"stated":19,"months":{"자":{"g":"편관격","n":"","p":[["진절미"],["박비비"]]},"축":{"g":"식신격","n":"","p":[["유승은"],["정준원"],["엘리자베스 홈즈"]]},"인":{"g":"정인격","n":"","p":[["CL"],["슬기"],["박소현"],["사키(농구선수)"]]},"묘":{"g":"편인격","n":"","p":[["Celine Wanyi"]]},"진":{"g":"상관격","n":"","p":[["이국종"],["임현서"]]},"사":{"g":"월겁격","n":"","p":[["트로이 시반"]]},"오":{"g":"건록격","n":"","p":[]},"미":{"g":"식신격","n":"","p":[]},"신":{"g":"정재격","n":"","p":[["입짧은햇님"]]},"유":{"g":"편재격","n":"","p":[]},"술":{"g":"상관격","n":"","p":[["킴 카다시안"],["노재원"]]},"해":{"g":"정관격","n":"","p":[["침착맨"],["진보라"],["이혜영"]]}}},{"n":"정사일주","s":"정","b":"사","e":"화","count":22,"stated":22,"months":{"자":{"g":"편관격","n":"","p":[["서동진(환승연애3)"]]},"축":{"g":"식신격","n":"","p":[["엘리 러셀 혹실드"],["레난"]]},"인":{"g":"정인격","n":"","p":[["이효리"],["강하늘"]]},"묘":{"g":"편인격","n":"","p":[]},"진":{"g":"상관격","n":"","p":[["김희애"]]},"사":{"g":"월겁격","n":"","p":[["이재욱"],["쿠빈"],["심은경"],["로버트 패틴슨"]]},"오":{"g":"건록격","n":"","p":[["김보성"],["강수정"]]},"미":{"g":"식신격","n":"","p":[["남윤수"],["유후"],["이현이"]]},"신":{"g":"정재격","n":"","p":[["아린이즘"]]},"유":{"g":"편재격","n":"","p":[["김민국"],["심은하"]]},"술":{"g":"상관격","n":"","p":[["조두팔","차준환"],["TOP"],["김재열(삼성)"]]},"해":{"g":"정관격","n":"","p":[]}}},{"n":"정해일주","s":"정","b":"해","e":"화","count":26,"stated":26,"months":{"자":{"g":"편관격","n":"","p":[["김창옥"],["강혜정"]]},"축":{"g":"식신격","n":"","p":[["문재완"],["故 데이비드 보위"],["추자현"]]},"인":{"g":"정인격","n":"","p":[["NCT 재현"],["통닭천사"],["하석진"]]},"묘":{"g":"편인격","n":"","p":[["이창동"],["루카(베이비몬스터)"]]},"진":{"g":"상관격","n":"","p":[["이소은"]]},"사":{"g":"월겁격","n":"","p":[["김소현"]]},"오":{"g":"건록격","n":"","p":[["앤 카슨"]]},"미":{"g":"식신격","n":"","p":[["전여빈"]]},"신":{"g":"정재격","n":"","p":[["차순종(wave to earth)"]]},"유":{"g":"편재격","n":"","p":[["나나"],["한스 짐머"],["올리비아 마쉬"]]},"술":{"g":"상관격","n":"술해천라성립","p":[["홍진호"],["이안","故 김수미"],["더키 토트"]]},"해":{"g":"정관격","n":"","p":[["쇼타로(라이즈)"],["딜런 메이어"],["베이비주"],["류성희(미술감독)"]]}}},{"n":"정미일주","s":"정","b":"미","e":"화","count":25,"stated":25,"months":{"자":{"g":"편관격","n":"","p":[["테일러 스위프트"],["오다 에이이치로"],["혜연(베스티)"]]},"축":{"g":"식신격","n":"","p":[["림킴"],["김경은(다나나)"]]},"인":{"g":"정인격","n":"","p":[]},"묘":{"g":"편인격","n":"","p":[["공효진"],["마츠다 세이코"],["조성일(82메이저)"]]},"진":{"g":"상관격","n":"","p":[["김종국"],["용혜인"],["앤 마리"]]},"사":{"g":"월겁격","n":"","p":[]},"오":{"g":"건록격","n":"","p":[["조잽미"],["장재인"],["고경표"]]},"미":{"g":"식신격","n":"","p":[]},"신":{"g":"정재격","n":"","p":[["이성경"]]},"유":{"g":"편재격","n":"","p":[["탕웨이"],["주호민"]]},"술":{"g":"상관격","n":"","p":[["혜민스님"],["최가온"],["김윤진"],["강뜨거"]]},"해":{"g":"정관격","n":"","p":[["구혜선"],["윤졔"],["하음(키키)"],["코코(이즈나)"]]}}},{"n":"무자일주","s":"무","b":"자","e":"토","count":22,"stated":22,"months":{"자":{"g":"정재격","n":"","p":[["엠마 코린"]]},"축":{"g":"월겁격","n":"","p":[["브라이언"],["규현"]]},"인":{"g":"편관격","n":"","p":[["권정열(십센치)"]]},"묘":{"g":"정관격","n":"","p":[["미셸 자우너"],["로버트 다우니 주니어"]]},"진":{"g":"건록격","n":"","p":[["타비 게빈슨"]]},"사":{"g":"편인격","n":"","p":[["추영우"],["윤소희"],["제이콥 아라보"],["심으뜸"]]},"오":{"g":"정인격","n":"","p":[]},"미":{"g":"월겁격","n":"","p":[["장동민"]]},"신":{"g":"식신격","n":"","p":[["김혜수"],["리정"],["갓세븐 마크"]]},"유":{"g":"상관격","n":"","p":[["정혜인"],["박세리"]]},"술":{"g":"건록격","n":"","p":[["가비"],["이부진"],["이동욱"]]},"해":{"g":"편재격","n":"","p":[["정준호"],["시미베"]]}}},{"n":"무인일주","s":"무","b":"인","e":"토","count":21,"stated":21,"months":{"자":{"g":"정재격","n":"","p":[["이소라(가수)"],["랄랄"]]},"축":{"g":"월겁격","n":"","p":[]},"인":{"g":"편관격","n":"","p":[["전도연"],["김호영"],["방은미"],["웬디"]]},"묘":{"g":"정관격","n":"","p":[["은혁"]]},"진":{"g":"건록격","n":"","p":[["선미"],["휘인","안효섭"],["미란다 커"]]},"사":{"g":"편인격","n":"","p":[["이옥섭"],["예정화"]]},"오":{"g":"정인격","n":"","p":[["아리아나 그란데"]]},"미":{"g":"월겁격","n":"","p":[["공유"]]},"신":{"g":"식신격","n":"","p":[["뭉순임당"]]},"유":{"g":"상관격","n":"","p":[["우기"],["방찬"],["슈르"],["장근석"]]},"술":{"g":"건록격","n":"","p":[]},"해":{"g":"편재격","n":"","p":[["홍지연(환승연애)"]]}}},{"n":"무진일주","s":"무","b":"진","e":"토","count":22,"stated":22,"months":{"자":{"g":"정재격","n":"","p":[]},"축":{"g":"월겁격","n":"","p":[["도영(NCT)"],["이이경"],["추가은(사격)"]]},"인":{"g":"편관격","n":"","p":[["밀리 바비 브라운"],["드로우앤드류"]]},"묘":{"g":"정관격","n":"","p":[["태연"],["리사"]]},"진":{"g":"건록격","n":"","p":[["세훈"],["남성모(82메이저)"],["캐스퍼"]]},"사":{"g":"편인격","n":"","p":[["백옥담"]]},"오":{"g":"정인격","n":"","p":[["이명한 PD"],["박보검"],["오현민"],["허준이(필즈상)"]]},"미":{"g":"월겁격","n":"","p":[["최연수"]]},"신":{"g":"식신격","n":"","p":[]},"유":{"g":"상관격","n":"","p":[["정한(세븐틴)"],["연준(TXT)"]]},"술":{"g":"건록격","n":"","p":[["리우(보넥도)"],["프리드리히 니체"],["김지원"]]},"해":{"g":"편재격","n":"","p":[["희연(레이턴시)"]]}}},{"n":"무오일주","s":"무","b":"오","e":"토","count":21,"stated":21,"months":{"자":{"g":"정재격","n":"","p":[["유리 보리소프"]]},"축":{"g":"월겁격","n":"","p":[["사쿠라바 하루카(큐스토)"]]},"인":{"g":"편관격","n":"","p":[["해나방"],["티나셰"]]},"묘":{"g":"정관격","n":"","p":[["주랄라(주종범)"]]},"진":{"g":"건록격","n":"","p":[["강수진(발레리나)"],["Sofa4844"]]},"사":{"g":"편인격","n":"","p":[["리아킴"],["던"],["조석"]]},"오":{"g":"정인격","n":"","p":[["안나 사와이"],["나탈리 포트만"],["차승원"]]},"미":{"g":"월겁격","n":"","p":[["양인모"]]},"신":{"g":"식신격","n":"","p":[["고아성"],["양띵"]]},"유":{"g":"상관격","n":"","p":[["현재(더보이즈)"],["하니(뉴진스)"],["페드로 알모도바르"]]},"술":{"g":"건록격","n":"","p":[["릴리(NMIXX)"],["홍중(에이티즈)"]]},"해":{"g":"편재격","n":"","p":[]}}},{"n":"무신일주","s":"무","b":"신","e":"토","count":16,"stated":16,"months":{"자":{"g":"정재격","n":"","p":[["옥자연"],["온유(샤이니)"],["김풍"]]},"축":{"g":"월겁격","n":"","p":[["이지나(피의 게임 3)"]]},"인":{"g":"편관격","n":"","p":[["박보영"],["이루마"],["박은영 셰프"],["故 이병철 회장"]]},"묘":{"g":"정관격","n":"","p":[["유리사(피의 게임 3)"]]},"진":{"g":"건록격","n":"","p":[["제시카"]]},"사":{"g":"편인격","n":"","p":[["마크 저커버그"]]},"오":{"g":"정인격","n":"","p":[]},"미":{"g":"월겁격","n":"","p":[["문가영"]]},"신":{"g":"식신격","n":"","p":[]},"유":{"g":"상관격","n":"","p":[["조선아(티비조씨)"]]},"술":{"g":"건록격","n":"","p":[["빠니보틀"],["켄지"]]},"해":{"g":"편재격","n":"","p":[["기무라 타쿠야"]]}}},{"n":"무술일주","s":"무","b":"술","e":"토","count":17,"stated":17,"months":{"자":{"g":"정재격","n":"","p":[]},"축":{"g":"월겁격","n":"","p":[["이지은 다이어트"],["김영옥"],["신숙옥"]]},"인":{"g":"편관격","n":"","p":[["이수정"]]},"묘":{"g":"정관격","n":"","p":[["아이린(레드벨벳)"],["임윤찬(피아니스트)"]]},"진":{"g":"건록격","n":"","p":[]},"사":{"g":"편인격","n":"","p":[]},"오":{"g":"정인격","n":"","p":[["최현석 셰프"],["여상(에이티즈)"],["이도윤"]]},"미":{"g":"월겁격","n":"","p":[]},"신":{"g":"식신격","n":"","p":[["이상순"],["박찬욱"],["루드비히 고란손"]]},"유":{"g":"상관격","n":"","p":[["타잔(올데프)"]]},"술":{"g":"건록격","n":"","p":[["켄달 제너"],["민니"]]},"해":{"g":"편재격","n":"","p":[["소희(라이즈)"],["마벨(픽시)"]]}}},{"n":"기축일주","s":"기","b":"축","e":"토","count":18,"stated":18,"months":{"자":{"g":"편재격","n":"","p":[["도라 칼프"]]},"축":{"g":"건록격","n":"","p":[["양현석"],["황인엽"]]},"인":{"g":"정관격","n":"","p":[["이하늬","이세돌"],["이연"]]},"묘":{"g":"편관격","n":"","p":[["박지윤"],["슈가(BTS)"]]},"진":{"g":"월겁격","n":"","p":[["고윤정"],["황신혜"]]},"사":{"g":"정인격","n":"","p":[["프로이트"],["우와(댄서)"],["카르멘(모델)"],["드리스 반 노튼"]]},"오":{"g":"편인격","n":"","p":[]},"미":{"g":"건록격","n":"","p":[["칼 융"],["천선란"]]},"신":{"g":"상관격","n":"","p":[["김장훈"]]},"유":{"g":"식신격","n":"","p":[["김형석"]]},"술":{"g":"월겁격","n":"","p":[]},"해":{"g":"정재격","n":"","p":[]}}},{"n":"기묘일주","s":"기","b":"묘","e":"토","count":27,"stated":27,"months":{"자":{"g":"편재격","n":"","p":[]},"축":{"g":"건록격","n":"","p":[["이보영"],["김재중"]]},"인":{"g":"정관격","n":"","p":[["노제"],["공승연"],["한가인"]]},"묘":{"g":"편관격","n":"","p":[["곽지현(자취린이)"],["노희경"],["저스틴 민"]]},"진":{"g":"월겁격","n":"","p":[["크러쉬"],["견자희"],["송강"]]},"사":{"g":"정인격","n":"","p":[["쥐샤오원"],["문상훈"]]},"오":{"g":"편인격","n":"","p":[["비"],["우창윤"],["조이스 캐럴 오츠"],["김성균"]]},"미":{"g":"건록격","n":"","p":[["황신영(애나스쿨)"],["임수정"]]},"신":{"g":"상관격","n":"","p":[]},"유":{"g":"식신격","n":"","p":[["테디"],["성찬(라이즈)"],["칼 라거펠트"]]},"술":{"g":"월겁격","n":"","p":[["김소연"],["벨라 하디드"],["정선아"]]},"해":{"g":"정재격","n":"","p":[["비요크"],["주언규"]]}}},{"n":"기사일주","s":"기","b":"사","e":"토","count":22,"stated":22,"months":{"자":{"g":"편재격","n":"","p":[["백진경(명예영국인)"],["우정잉"],["홍선영"],["故 이어령"]]},"축":{"g":"건록격","n":"","p":[["쿠인(토마토맛)"]]},"인":{"g":"정관격","n":"","p":[["해원(엔믹스)"],["윤가은(감독)"],["원빈(라이즈)"]]},"묘":{"g":"편관격","n":"","p":[]},"진":{"g":"월겁격","n":"","p":[["수이(키키)"],["신민아"]]},"사":{"g":"정인격","n":"","p":[["톰 홀랜드"]]},"오":{"g":"편인격","n":"","p":[["서현"],["손은유(데블스플랜)"],["성준"]]},"미":{"g":"건록격","n":"","p":[["노슬비"],["황하나"]]},"신":{"g":"상관격","n":"","p":[]},"유":{"g":"식신격","n":"","p":[["푸린"],["경민(TWS투어스)"],["이상희"]]},"술":{"g":"월겁격","n":"","p":[["수지"],["양루아"],["허광한"]]},"해":{"g":"정재격","n":"","p":[]}}},{"n":"기미일주","s":"기","b":"미","e":"토","count":24,"stated":24,"months":{"자":{"g":"편재격","n":"","p":[]},"축":{"g":"건록격","n":"","p":[["홍석천"]]},"인":{"g":"정관격","n":"","p":[["장윤정"]]},"묘":{"g":"편관격","n":"","p":[["김다니엘(wave to earth)"],["진안(농구선수)"]]},"진":{"g":"월겁격","n":"","p":[["유태오"],["김태리"],["체이스 인피니티"],["앤 설리번(헬렌 켈러 선생님)"]]},"사":{"g":"정인격","n":"","p":[["유인나"],["편혜영"]]},"오":{"g":"편인격","n":"","p":[["지연(티아라)"],["임지연"],["도널드 트럼프"]]},"미":{"g":"건록격","n":"","p":[["예지(DJ)"]]},"신":{"g":"상관격","n":"","p":[["하하"],["오스틴 버틀러"],["전노민"]]},"유":{"g":"식신격","n":"","p":[["오혁"],["스태리"],["이서현(삼성)"]]},"술":{"g":"월겁격","n":"","p":[["아이린(모델)"]]},"해":{"g":"정재격","n":"","p":[["정몽준 회장"],["Seori(서리)"],["마거릿 애트우드"]]}}},{"n":"기유일주","s":"기","b":"유","e":"토","count":12,"stated":12,"months":{"자":{"g":"편재격","n":"","p":[["이랑"]]},"축":{"g":"건록격","n":"","p":[["고민영(환승연애)"]]},"인":{"g":"정관격","n":"","p":[["김창완"],["신슬기"]]},"묘":{"g":"편관격","n":"","p":[["박예진"],["거니"]]},"진":{"g":"월겁격","n":"","p":[["마린 백트"],["오드리 헵번"]]},"사":{"g":"정인격","n":"","p":[["김가희"]]},"오":{"g":"편인격","n":"","p":[["스테파니 미초바"]]},"미":{"g":"건록격","n":"","p":[["박규영"]]},"신":{"g":"상관격","n":"","p":[]},"유":{"g":"식신격","n":"","p":[]},"술":{"g":"월겁격","n":"","p":[["곽범"]]},"해":{"g":"정재격","n":"","p":[]}}},{"n":"기해일주","s":"기","b":"해","e":"토","count":32,"stated":32,"months":{"자":{"g":"편재격","n":"","p":[["최현준"],["플로렌스 퓨","설인아"],["안젤리나 다닐로바"]]},"축":{"g":"건록격","n":"","p":[["정려원"]]},"인":{"g":"정관격","n":"","p":[["제레미 주커"]]},"묘":{"g":"편관격","n":"","p":[["앤톤(라이즈)"]]},"진":{"g":"월겁격","n":"","p":[["천우희"],["엄지윤"],["카리나"],["예온(하츠투하츠)"],["최민수"]]},"사":{"g":"정인격","n":"","p":[["주지훈"],["채령"],["마스다 아야노(큐스토)"]]},"오":{"g":"편인격","n":"","p":[["백예린"],["이제훈"]]},"미":{"g":"건록격","n":"","p":[["셀레나 고메즈"]]},"신":{"g":"상관격","n":"","p":[["지우(하츠투하츠)","오연준(제주소년)"],["김향기"]]},"유":{"g":"식신격","n":"","p":[["조남호"],["김갑진"],["한예슬"],["손승연","신태일"],["알렉스 카프"]]},"술":{"g":"월겁격","n":"","p":[["서지수(모델)"]]},"해":{"g":"정재격","n":"","p":[["니키 리"],["유리(소녀시대)"],["앤 해서웨이"],["김동현"]]}}},{"n":"경자일주","s":"경","b":"자","e":"금","count":17,"stated":17,"months":{"자":{"g":"상관격","n":"","p":[["사나"]]},"축":{"g":"정인격","n":"","p":[]},"인":{"g":"편재격","n":"","p":[]},"묘":{"g":"정재격","n":"","p":[["조승우"]]},"진":{"g":"편인격","n":"","p":[["남형주(리코더)"]]},"사":{"g":"편관격","n":"","p":[["정규민"],["에반 스피겔"],["캐스퍼(댄서)"]]},"오":{"g":"정관격","n":"","p":[["정일영"],["최혜선"]]},"미":{"g":"정인격","n":"","p":[["태민"],["강민경"]]},"신":{"g":"건록격","n":"","p":[["서인영"]]},"유":{"g":"월겁격","n":"","p":[["여연희"],["하준파파(황태환)"]]},"술":{"g":"편인격","n":"","p":[["영(A2O LITE)"],["서신애"]]},"해":{"g":"식신격","n":"","p":[["일주어터"],["김소희(스타일난다)"]]}}},{"n":"경인일주","s":"경","b":"인","e":"금","count":19,"stated":19,"months":{"자":{"g":"상관격","n":"","p":[]},"축":{"g":"정인격","n":"","p":[["김원훈"]]},"인":{"g":"편재격","n":"","p":[["현우진"],["오메가 사피엔"]]},"묘":{"g":"정재격","n":"","p":[["FKJ"]]},"진":{"g":"편인격","n":"","p":[]},"사":{"g":"편관격","n":"","p":[["이나경(프로미스나인)"],["허팝"]]},"오":{"g":"정관격","n":"","p":[["이은재"]]},"미":{"g":"정인격","n":"","p":[]},"신":{"g":"건록격","n":"","p":[["송세라(펜싱)"],["정승환"]]},"유":{"g":"월겁격","n":"","p":[["박태환"]]},"술":{"g":"편인격","n":"","p":[["유타(NCT)"],["김아영"]]},"해":{"g":"식신격","n":"","p":[["딘"],["임시완"],["박형식"],["김도연","강미나"],["조 크라비츠"],["마크 러팔로"]]}}},{"n":"경진일주","s":"경","b":"진","e":"금","count":19,"stated":19,"months":{"자":{"g":"상관격","n":"","p":[["이정재"],["장한나"]]},"축":{"g":"정인격","n":"","p":[["어쩔수없는 윤화"]]},"인":{"g":"편재격","n":"","p":[["유진(SES)"]]},"묘":{"g":"정재격","n":"","p":[["성화(에이티즈)"]]},"진":{"g":"편인격","n":"","p":[["도복순"]]},"사":{"g":"편관격","n":"","p":[]},"오":{"g":"정관격","n":"","p":[["정호연"],["에바 그린"]]},"미":{"g":"정인격","n":"","p":[["리아(ITZY)","홀란드"],["한승연"]]},"신":{"g":"건록격","n":"","p":[["홍진영"],["아누누"],["앤드류 가필드"]]},"유":{"g":"월겁격","n":"","p":[["밀라논나"]]},"술":{"g":"편인격","n":"","p":[["박수홍"],["마이(이즈나)"]]},"해":{"g":"식신격","n":"","p":[["위원보"],["송하윤"]]}}},{"n":"경오일주","s":"경","b":"오","e":"금","count":21,"stated":21,"months":{"자":{"g":"상관격","n":"","p":[]},"축":{"g":"정인격","n":"","p":[["노선경","노연경(쌍둥이)"],["신동규(wave to earth)"],["FKA tiwgs"]]},"인":{"g":"편재격","n":"","p":[["이민정"]]},"묘":{"g":"정재격","n":"","p":[]},"진":{"g":"편인격","n":"","p":[["이준기","이시영"],["송지은"],["이해인 피겨"]]},"사":{"g":"편관격","n":"","p":[["故 아녜스 바르다"],["지상욱"]]},"오":{"g":"정관격","n":"","p":[]},"미":{"g":"정인격","n":"","p":[["료(NCT WISH)","최정은(이즈나)"]]},"신":{"g":"건록격","n":"","p":[["아이키"],["유승호"],["차이잉원"]]},"유":{"g":"월겁격","n":"","p":[["늘이농"],["신동"],["오상욱(펜싱)"],["윤은혜"]]},"술":{"g":"편인격","n":"","p":[["크리스 제너"]]},"해":{"g":"식신격","n":"","p":[]}}},{"n":"경신일주","s":"경","b":"신","e":"금","count":27,"stated":27,"months":{"자":{"g":"상관격","n":"","p":[["이무진"],["루이(XLOV)","김윤우"]]},"축":{"g":"정인격","n":"","p":[["제프 베이조스(아마존)"],["이주안"],["김영광"],["크리스티앙 디오르"]]},"인":{"g":"편재격","n":"","p":[["이나영"]]},"묘":{"g":"정재격","n":"","p":[["충주맨(김선태)"],["김재욱"]]},"진":{"g":"편인격","n":"","p":[["백지헌(프로미스나인)"],["김호연 회장(빙그레)"],["아이찡(A2O LITE)"]]},"사":{"g":"편관격","n":"","p":[["임슬옹"],["히밥"],["아델"]]},"오":{"g":"정관격","n":"","p":[]},"미":{"g":"정인격","n":"","p":[["우무티(XLOV)"]]},"신":{"g":"건록격","n":"","p":[["조현아(어반자카파)","조권"]]},"유":{"g":"월겁격","n":"","p":[["전원주"],["윤승아"],["김간지"]]},"술":{"g":"편인격","n":"","p":[["카디비"],["시리(A2O LITE)"]]},"해":{"g":"식신격","n":"","p":[["故 정주영(현대)"],["존 갈리아노"],["스칼렛 요한슨"]]}}},{"n":"경술일주","s":"경","b":"술","e":"금","count":23,"stated":23,"months":{"자":{"g":"상관격","n":"","p":[["성훈(엔하이픈)"]]},"축":{"g":"정인격","n":"","p":[["주현영"],["김성규"],["오율(롱샷)"]]},"인":{"g":"편재격","n":"","p":[["이정현"]]},"묘":{"g":"정재격","n":"","p":[["한혜진"],["조은형"],["조은정"]]},"진":{"g":"편인격","n":"","p":[["류진"],["엠마 왓슨"],["김태호"]]},"사":{"g":"편관격","n":"","p":[["선우정아"]]},"오":{"g":"정관격","n":"","p":[["한동숙"],["위시(이펙스)"]]},"미":{"g":"정인격","n":"","p":[]},"신":{"g":"건록격","n":"","p":[["이시원"]]},"유":{"g":"월겁격","n":"","p":[["박명수"],["률(롱샷)"],["남현희(펜싱)"]]},"술":{"g":"편인격","n":"","p":[]},"해":{"g":"식신격","n":"","p":[["방예린(예랑가랑)"],["산다라박"],["모모(트와이스)"],["이재"],["신성록"]]}}},{"n":"신축일주","s":"신","b":"축","e":"금","count":18,"stated":18,"months":{"자":{"g":"식신격","n":"","p":[["니콜라스 홀트"]]},"축":{"g":"편인격","n":"","p":[["안성재"]]},"인":{"g":"정재격","n":"","p":[["요아킴 트리에"],["홍혜걸(의사)"],["엘리엇 페이지"]]},"묘":{"g":"편재격","n":"","p":[["김태희"]]},"진":{"g":"정인격","n":"","p":[["강지영 아나운서"],["서예지"]]},"사":{"g":"정관격","n":"","p":[["차주영"]]},"오":{"g":"편관격","n":"","p":[["레아 세두"]]},"미":{"g":"편인격","n":"","p":[]},"신":{"g":"월겁격","n":"","p":[["젠데이아"]]},"유":{"g":"건록격","n":"","p":[["RM(BTS)"],["색채도감"],["나오미왓츠"]]},"술":{"g":"정인격","n":"","p":[]},"해":{"g":"상관격","n":"","p":[["영서(올데프)"],["투컷"],["해령(베스티)"],["이상이"]]}}},{"n":"신묘일주","s":"신","b":"묘","e":"금","count":28,"stated":28,"months":{"자":{"g":"식신격","n":"","p":[["이종원"],["한예리"]]},"축":{"g":"편인격","n":"","p":[["애니(올데프)"],["이은지","이동호"],["문준용"]]},"인":{"g":"정재격","n":"","p":[["도겸(세븐틴)"],["김국진"],["젠슨 황"],["보라(A2O LITE)"]]},"묘":{"g":"편재격","n":"","p":[]},"진":{"g":"정인격","n":"","p":[["쿄카"],["혜인(뉴진스)"],["김민아"],["코난 오브라이언"],["버나드 메이도프(사기꾼)"]]},"사":{"g":"정관격","n":"","p":[["김완선"]]},"오":{"g":"편관격","n":"","p":[["태종 이방원"]]},"미":{"g":"편인격","n":"","p":[["김채원(르세라핌)"]]},"신":{"g":"월겁격","n":"","p":[["정경호"],["메이(리센느)"]]},"유":{"g":"건록격","n":"","p":[["에이셉 라키"]]},"술":{"g":"정인격","n":"","p":[["마리 퀴리"],["케이틀린 제너"],["히라이 하나"],["스윙스"],["한나 아렌트"]]},"해":{"g":"상관격","n":"","p":[["남보라"],["유혜주"]]}}},{"n":"신사일주","s":"신","b":"사","e":"금","count":24,"stated":24,"months":{"자":{"g":"식신격","n":"","p":[["배이"]]},"축":{"g":"편인격","n":"","p":[]},"인":{"g":"정재격","n":"","p":[["유노윤호","데인 드한"],["홍경"]]},"묘":{"g":"편재격","n":"","p":[["오아연"],["옐"]]},"진":{"g":"정인격","n":"","p":[["가원(미야오)"],["신보라(구구단)"],["노희영"],["미노이"],["정몽구 회장(현대)"]]},"사":{"g":"정관격","n":"","p":[["신비(여자친구)"],["안젤리나 졸리"],["찰스엔터","박지훈"],["윤상"]]},"오":{"g":"편관격","n":"","p":[]},"미":{"g":"편인격","n":"","p":[]},"신":{"g":"월겁격","n":"","p":[["나린(미야오)"],["원소윤"]]},"유":{"g":"건록격","n":"","p":[["이영지"],["회사원A"]]},"술":{"g":"정인격","n":"","p":[["전지현"],["윤고은(작가)","정소윤(피아니스트)"]]},"해":{"g":"상관격","n":"","p":[["지새기"]]}}},{"n":"신미일주","s":"신","b":"미","e":"금","count":29,"stated":29,"months":{"자":{"g":"식신격","n":"","p":[["김종완(넬)"],["구교환"],["서출구","소마"]]},"축":{"g":"편인격","n":"","p":[["김시은"]]},"인":{"g":"정재격","n":"","p":[["바다"],["쟈니"]]},"묘":{"g":"편재격","n":"","p":[["전소미"],["이수지"],["차은우"],["강남"],["박세미"],["레이디 가가"]]},"진":{"g":"정인격","n":"","p":[["시미즈"]]},"사":{"g":"정관격","n":"","p":[]},"오":{"g":"편관격","n":"","p":[["경리"],["김원희"],["덱스"]]},"미":{"g":"편인격","n":"","p":[]},"신":{"g":"월겁격","n":"","p":[["궤도"],["춈미"],["크리스 헴스워스"]]},"유":{"g":"건록격","n":"","p":[["이사배","존박"],["윙"],["故 신용호(교보)"]]},"술":{"g":"정인격","n":"","p":[["제임스(코르티스)"]]},"해":{"g":"상관격","n":"","p":[["원빈"],["양예원"],["제나(리센느)"],["과즙세연"]]}}},{"n":"신유일주","s":"신","b":"유","e":"금","count":28,"stated":28,"months":{"자":{"g":"식신격","n":"","p":[]},"축":{"g":"편인격","n":"","p":[["정현규"],["정세비(이즈나)"],["승희(오마이걸)"],["故 스티븐 호킹"]]},"인":{"g":"정재격","n":"","p":[["안산"],["최시유(스웨덴세탁소)","손민수","故 백세희 작가"]]},"묘":{"g":"편재격","n":"","p":[["오진승(의사)"],["박위"]]},"진":{"g":"정인격","n":"","p":[]},"사":{"g":"정관격","n":"","p":[["초마드"],["유병재","타일러 라쉬"],["마릴린 먼로"]]},"오":{"g":"편관격","n":"","p":[["짐미조"],["요룰레히"],["하지원"],["허남준"]]},"미":{"g":"편인격","n":"","p":[["권진아"]]},"신":{"g":"월겁격","n":"","p":[["달총"]]},"유":{"g":"건록격","n":"","p":[["권은비"],["하다필름"],["기네스 팰트로"]]},"술":{"g":"정인격","n":"","p":[["카더가든"],["지젤"]]},"해":{"g":"상관격","n":"","p":[["문채원"],["그레이스 켈리"],["윤후"]]}}},{"n":"신해일주","s":"신","b":"해","e":"금","count":25,"stated":25,"months":{"자":{"g":"식신격","n":"","p":[["아두트 아케치"]]},"축":{"g":"편인격","n":"","p":[]},"인":{"g":"정재격","n":"","p":[["김연경"],["라미란"],["칼럼 터너"],["이영훈(변호사)"]]},"묘":{"g":"편재격","n":"","p":[["김윤아"],["신현지"]]},"진":{"g":"정인격","n":"","p":[["마틴 마르지엘라"]]},"사":{"g":"정관격","n":"","p":[]},"오":{"g":"편관격","n":"","p":[["김지유"],["안재현"]]},"미":{"g":"편인격","n":"","p":[["유시민"],["크리스토퍼 놀란"]]},"신":{"g":"월겁격","n":"","p":[]},"유":{"g":"건록격","n":"","p":[["진영"],["유아"],["김규진"],["노잼봇(조찬희)"],["현빈"]]},"술":{"g":"정인격","n":"","p":[["배두나"],["채정안"],["차정원"],["에반"]]},"해":{"g":"상관격","n":"","p":[["한강"],["김혜윤"],["김명훈(농구선수)"],["마리아 자르도야"]]}}},{"n":"임자일주","s":"임","b":"자","e":"수","count":28,"stated":28,"months":{"자":{"g":"월겁격","n":"","p":[["김옥빈"],["민희진","한영"],["헌터 샤퍼"],["젼언니"],["코드 쿤스트"]]},"축":{"g":"정관격","n":"","p":[["제니","박지"],["레이(아이브)"],["정몽규 회장(현대)"],["민영기"]]},"인":{"g":"식신격","n":"","p":[["차현우"]]},"묘":{"g":"상관격","n":"","p":[["류성실"],["손종원 셰프","말론 브란도"]]},"진":{"g":"편관격","n":"","p":[["박비단"],["리헤이"],["이하루"]]},"사":{"g":"편재격","n":"","p":[]},"오":{"g":"정재격","n":"","p":[]},"미":{"g":"정관격","n":"","p":[]},"신":{"g":"편인격","n":"","p":[["김기수"],["황광희"],["워렌버핏"]]},"유":{"g":"정인격","n":"","p":[["이찬혁"],["이경규"],["이미주"],["김짠부"]]},"술":{"g":"편관격","n":"","p":[["엄은향"],["쵸단"]]},"해":{"g":"건록격","n":"","p":[["풍월량"]]}}},{"n":"임인일주","s":"임","b":"인","e":"수","count":16,"stated":15,"months":{"자":{"g":"월겁격","n":"","p":[["쎄라"],["키야(키키)"]]},"축":{"g":"정관격","n":"","p":[["김민아"]]},"인":{"g":"식신격","n":"","p":[]},"묘":{"g":"상관격","n":"","p":[]},"진":{"g":"편관격","n":"","p":[["이도"],["유백합"],["프리지아"]]},"사":{"g":"편재격","n":"","p":[["킹키"]]},"오":{"g":"정재격","n":"","p":[["지소울"],["배종옥"],["톰 크루즈"]]},"미":{"g":"정관격","n":"","p":[["고우림"]]},"신":{"g":"편인격","n":"","p":[["임세령"]]},"유":{"g":"정인격","n":"","p":[["윤남노"]]},"술":{"g":"편관격","n":"","p":[["우지원"],["정연(트와이스)","전청조"]]},"해":{"g":"건록격","n":"","p":[]}}},{"n":"임진일주","s":"임","b":"진","e":"수","count":27,"stated":27,"months":{"자":{"g":"월겁격","n":"","p":[["권성준 셰프(나폴리 맛피아)"],["故 박지선"],["백구영"],["티모시 샬라메"]]},"축":{"g":"정관격","n":"","p":[["정재형"],["이대휘"]]},"인":{"g":"식신격","n":"","p":[["김하린(의사)"],["이준"]]},"묘":{"g":"상관격","n":"","p":[["도끼"]]},"진":{"g":"편관격","n":"","p":[["미미"]]},"사":{"g":"편재격","n":"","p":[["방지민(이즈나)"],["다비카 후네"],["세종대왕"]]},"오":{"g":"정재격","n":"","p":[["전종서","오타니 쇼헤이"],["정지선 셰프"],["손호준"],["해리스 디킨슨"]]},"미":{"g":"정관격","n":"","p":[]},"신":{"g":"편인격","n":"","p":[["카니"],["이충녕(충코)"],["톰 포드"]]},"유":{"g":"정인격","n":"","p":[["봉준호"],["츠키"],["故 리콴유"]]},"술":{"g":"편관격","n":"","p":[["한지민"],["이준수"]]},"해":{"g":"건록격","n":"","p":[["스텔라장"]]}}},{"n":"임오일주","s":"임","b":"오","e":"수","count":16,"stated":16,"months":{"자":{"g":"월겁격","n":"","p":[["다나카 마미코"]]},"축":{"g":"정관격","n":"","p":[["노윤서"],["김동재"]]},"인":{"g":"식신격","n":"","p":[["서태지"]]},"묘":{"g":"상관격","n":"","p":[["샤캐리 리처드슨"]]},"진":{"g":"편관격","n":"","p":[["유사랑(이즈나)"]]},"사":{"g":"편재격","n":"","p":[["아츠코 오카츠카"],["김용건"]]},"오":{"g":"정재격","n":"","p":[]},"미":{"g":"정관격","n":"","p":[["사카구치 켄타로"],["승비니"]]},"신":{"g":"편인격","n":"","p":[["장원영"],["박효신"]]},"유":{"g":"정인격","n":"","p":[]},"술":{"g":"편관격","n":"","p":[["정이랑"]]},"해":{"g":"건록격","n":"","p":[["정승제"],["나문희"],["우영(에이티즈)"]]}}},{"n":"임신일주","s":"임","b":"신","e":"수","count":25,"stated":25,"months":{"자":{"g":"월겁격","n":"","p":[["박진영(JYP)"],["바타"],["유지(베스티)"],["문별"]]},"축":{"g":"정관격","n":"","p":[["뽀구미"]]},"인":{"g":"식신격","n":"","p":[]},"묘":{"g":"상관격","n":"","p":[["구준회"],["하정우"],["박정민","넉살"]]},"진":{"g":"편관격","n":"","p":[["이도현"],["키라라"],["김민지"]]},"사":{"g":"편재격","n":"","p":[["이낙준(의사)"]]},"오":{"g":"정재격","n":"","p":[["하동균"],["황성빈(82메이저)"]]},"미":{"g":"정관격","n":"","p":[["케일리 스페이니"],["베네딕트 컴버배치"],["김소혜"]]},"신":{"g":"편인격","n":"","p":[["박서후(후화후화)"],["방시혁"],["황민현"]]},"유":{"g":"정인격","n":"","p":[["가인"],["최윤영"]]},"술":{"g":"편관격","n":"","p":[["연정훈"]]},"해":{"g":"건록격","n":"","p":[["정은채"]]}}},{"n":"임술일주","s":"임","b":"술","e":"수","count":23,"stated":23,"months":{"자":{"g":"월겁격","n":"","p":[["김은하"]]},"축":{"g":"정관격","n":"","p":[["오평화"],["최재천"],["故 이건희"],["故 류이치 사카모토"]]},"인":{"g":"식신격","n":"","p":[["루나 러브굿(해리포터 가상인물)"]]},"묘":{"g":"상관격","n":"","p":[]},"진":{"g":"편관격","n":"","p":[["김상욱"],["최강희"],["산드라 휠러"],["故 이진우(리트만점자)"],["권일용","표창원"]]},"사":{"g":"편재격","n":"","p":[["故 대프니 듀 모리에"]]},"오":{"g":"정재격","n":"","p":[["희철리즘"],["크리스 에반스"]]},"미":{"g":"정관격","n":"","p":[["이동휘"],["소윤"],["나홍진"]]},"신":{"g":"편인격","n":"","p":[["그레이시 에이브럼스"]]},"유":{"g":"정인격","n":"","p":[]},"술":{"g":"편관격","n":"","p":[["빌 게이츠"]]},"해":{"g":"건록격","n":"","p":[["김소현(뮤지컬 배우)"],["조휴일(검정치마)"],["미나미(리센느)"]]}}},{"n":"계축일주","s":"계","b":"축","e":"수","count":26,"stated":26,"months":{"자":{"g":"건록격","n":"","p":[["한수민"],["민호(샤이니)"],["박진주"],["미야자키 하야오"],["변영주(영화감독)"],["용준형"]]},"축":{"g":"편관격","n":"","p":[["김초엽"],["소피아 이셀라"]]},"인":{"g":"상관격","n":"","p":[]},"묘":{"g":"식신격","n":"","p":[["사랑(치과의사)"],["손주은(메가스터디 회장)"],["잭슨(갓세븐)"]]},"진":{"g":"정관격","n":"","p":[["해쭈"],["조화성(미술감독)"]]},"사":{"g":"정재격","n":"","p":[["나경은"]]},"오":{"g":"편재격","n":"","p":[["김숙"],["정가은"],["현아"]]},"미":{"g":"편관격","n":"","p":[["지예은"]]},"신":{"g":"정인격","n":"","p":[["알프레드 히치콕"],["김민경(민음사)"]]},"유":{"g":"편인격","n":"","p":[["윤민(터치드)"],["다인이공"],["승헌쓰"]]},"술":{"g":"정관격","n":"","p":[["큐영"],["보아"]]},"해":{"g":"월겁격","n":"","p":[["류승룡"]]}}},{"n":"계묘일주","s":"계","b":"묘","e":"수","count":16,"stated":16,"months":{"자":{"g":"건록격","n":"","p":[]},"축":{"g":"편관격","n":"","p":[]},"인":{"g":"상관격","n":"","p":[["최강창민"],["베키 지"],["김재원"]]},"묘":{"g":"식신격","n":"","p":[]},"진":{"g":"정관격","n":"","p":[["변요한"],["자이언티"]]},"사":{"g":"정재격","n":"","p":[["지유(키키)"]]},"오":{"g":"편재격","n":"","p":[["지하니"],["김충재"]]},"미":{"g":"편관격","n":"","p":[["나이브 부켈레"]]},"신":{"g":"정인격","n":"","p":[["조이"],["재민(NCT)"]]},"유":{"g":"편인격","n":"","p":[["오원"]]},"술":{"g":"정관격","n":"","p":[["종호(에이티즈)"]]},"해":{"g":"월겁격","n":"","p":[["한소희"],["홍은채(르세라핌)"],["마일리 사이러스"]]}}},{"n":"계사일주","s":"계","b":"사","e":"수","count":20,"stated":20,"months":{"자":{"g":"건록격","n":"","p":[["김준수(JX)"],["한수아"],["손솔"],["황정음"]]},"축":{"g":"편관격","n":"","p":[["도경수","김키미"],["이호선"]]},"인":{"g":"상관격","n":"","p":[["아는변호사(이지훈)"],["안도 사쿠라"]]},"묘":{"g":"식신격","n":"","p":[["소금"]]},"진":{"g":"정관격","n":"진사지망 성립","p":[["육성재"],["지컨"]]},"사":{"g":"정재격","n":"","p":[]},"오":{"g":"편재격","n":"","p":[["여경래"]]},"미":{"g":"편관격","n":"","p":[["티파니 영"]]},"신":{"g":"정인격","n":"","p":[["민기(에이티즈)"]]},"유":{"g":"편인격","n":"","p":[["땡깡"],["지코"],["정혁"]]},"술":{"g":"정관격","n":"","p":[["허키 시바세키"]]},"해":{"g":"월겁격","n":"","p":[["강휘"]]}}},{"n":"계미일주","s":"계","b":"미","e":"수","count":24,"stated":24,"months":{"자":{"g":"건록격","n":"","p":[["사내뷰공업(소정아리)"]]},"축":{"g":"편관격","n":"","p":[["이지혜"],["박해일"]]},"인":{"g":"상관격","n":"","p":[["김승연 회장(한화)"],["김민희"],["클로이 모레츠"],["코마츠 나나"]]},"묘":{"g":"식신격","n":"","p":[["정종연PD"]]},"진":{"g":"정관격","n":"","p":[["안야 테일러조이"]]},"사":{"g":"정재격","n":"","p":[["수민"],["허가윤"]]},"오":{"g":"편재격","n":"","p":[["스텔라(하츠투하츠)"],["메릴 스트립"],["김뜻돌"]]},"미":{"g":"편관격","n":"","p":[["고상지"]]},"신":{"g":"정인격","n":"","p":[["박은빈"],["김예지(사격)"]]},"유":{"g":"편인격","n":"","p":[["김아란(유튜버)"],["노정의(대법관)"],["히메키(A2O LITE)"],["효도르"]]},"술":{"g":"정관격","n":"","p":[["별"],["이소라(모델)"],["정수정(크리스탈)"]]},"해":{"g":"월겁격","n":"","p":[]}}},{"n":"계유일주","s":"계","b":"유","e":"수","count":23,"stated":23,"months":{"자":{"g":"건록격","n":"","p":[["온주완"],["양세종"]]},"축":{"g":"편관격","n":"","p":[["짐 자무쉬"],["미연(아이들)"]]},"인":{"g":"상관격","n":"","p":[["베일리"],["이하나(단하나)","스다 마사키"],["송은이"],["신동엽"]]},"묘":{"g":"식신격","n":"","p":[["남궁민"],["박미선"],["류현진"]]},"진":{"g":"정관격","n":"","p":[]},"사":{"g":"정재격","n":"","p":[["태양"]]},"오":{"g":"편재격","n":"","p":[["김고은"],["노민우"],["아시다 마나"]]},"미":{"g":"편관격","n":"","p":[["피니어스 오코넬"]]},"신":{"g":"정인격","n":"","p":[["김연아"]]},"유":{"g":"편인격","n":"","p":[]},"술":{"g":"정관격","n":"","p":[["추미애"],["루시 구오"],["이지현(쥬얼리)"],["리브(리센느)"]]},"해":{"g":"월겁격","n":"","p":[["한로로"]]}}},{"n":"계해일주","s":"계","b":"해","e":"수","count":15,"stated":15,"months":{"자":{"g":"건록격","n":"","p":[]},"축":{"g":"편관격","n":"","p":[["하예린"],["슈화"]]},"인":{"g":"상관격","n":"","p":[]},"묘":{"g":"식신격","n":"","p":[["매드클라운"],["카라미"]]},"진":{"g":"정관격","n":"","p":[["윤(스테이씨)"]]},"사":{"g":"정재격","n":"","p":[]},"오":{"g":"편재격","n":"","p":[]},"미":{"g":"편관격","n":"","p":[["산(에이티즈)"]]},"신":{"g":"정인격","n":"","p":[["신혜선"]]},"유":{"g":"편인격","n":"","p":[["이하이","김예지(KARDI)"],["황보라"]]},"술":{"g":"정관격","n":"","p":[["윤종신"],["최현우"],["멘파"]]},"해":{"g":"월겁격","n":"","p":[["우지(세븐틴)"],["헤일리 비버"]]}}}]};
+
+  var BR = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+  var BRH = {자:'子',축:'丑',인:'寅',묘:'卯',진:'辰',사:'巳',오:'午',미:'未',신:'申',유:'酉',술:'戌',해:'亥'};
+  var GH  = {갑:'甲',을:'乙',병:'丙',정:'丁',무:'戊',기:'己',경:'庚',신:'辛',임:'壬',계:'癸'};
+  var EH  = {목:'木',화:'火',토:'土',금:'金',수:'水'};
+  var GKH = {'정인격':'正印格','정재격':'正財格','편재격':'偏財格','건록격':'建祿格','월겁격':'月劫格',
+             '상관격':'傷官格','식신격':'食神格','편관격':'偏官格','정관격':'正官格','편인격':'偏印格'};
+  var ENAME = {목:'나무',화:'불',토:'흙',금:'쇠',수:'물'};
+
+  var JUJU = {}, STEM = {}, ORDER = [], IDX = [];
+  var state = { view:'home', stem:null, juju:null, branch:null, emptyOnly:false, q:'', today:null, returnView:'home',
+    draft:null, my:null, yaja:false, fromMy:false };
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+  function fmt(n){ return Number(n).toLocaleString('ko-KR'); }
+  function rxEsc(c){ return c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function hi(name, q){
+    var chars = norm(q).split('').map(rxEsc);
+    if(!chars.length) return esc(name);
+    var m;
+    try { m = new RegExp(chars.join('\\s*'), 'i').exec(name); } catch(e){ m = null; }
+    if(!m) return esc(name);
+    return esc(name.slice(0, m.index)) + '<mark>' + esc(m[0]) + '</mark>' + esc(name.slice(m.index + m[0].length));
+  }
+  function norm(s){ return String(s).replace(/\s+/g,'').toLowerCase(); }
+
+  /* ---------- index ---------- */
+  D.jujus.forEach(function(j, i){
+    j._i = i; ORDER.push(j.n); JUJU[j.n] = j;
+    j._filled = 0; j._people = 0;
+    var seen = {};
+    BR.forEach(function(b){
+      var m = j.months[b] || {g:'', n:'', p:[]};
+      if(!m.p) m.p = [];
+      if(!m.g) m.g = '';
+      var c = 0;
+      m.p.forEach(function(g){
+        c += g.length;
+        g.forEach(function(name){
+          IDX.push({ name:name, low:norm(name), juju:j.n, br:b, gi:m.p.indexOf(g) });
+        });
+      });
+      m._count = c;
+      j._people += c;
+      if(c > 0) j._filled++;
+    });
+  });
+  D.stems.forEach(function(s){
+    STEM[s.s] = s;
+    var f = 0;
+    s.jujus.forEach(function(n){ f += JUJU[n]._filled; });
+    s._filled = f;
+  });
+  var TOTAL_PEOPLE = D.jujus.reduce(function(a,j){ return a + j._people; }, 0);
+  var TOTAL_FILLED = D.jujus.reduce(function(a,j){ return a + j._filled; }, 0);
+
+  /* ---------- small pieces ---------- */
+  function countText(n){ return n + '명'; }
+
+  function personPill(j, b, gi){
+    var g = j.months[b].p[gi];
+    var twin = g.length > 1;
+    var inner = g.map(esc).join('<span class="eq" aria-hidden="true">=</span>');
+    return '<button type="button" class="person' + (twin ? ' twin' : '') + '" data-act="person" data-juju="' + esc(j.n) + '" data-branch="' + esc(b) + '" data-g="' + gi + '" aria-label="' + esc(g.join(', ')) + ' 상세">' +
+      '<span>' + inner + '</span>' + (twin ? '<span class="tw-tag">동일삼주</span>' : '') + '</button>';
+  }
+
+  function slotCard(j, b){
+    var m = j.months[b];
+    var n = m._count;
+    if(!n){
+      return '<article class="slot is-empty" id="slot-' + b + '" data-branch="' + b + '">' +
+        '<div class="slot-head"><span class="br han">' + BRH[b] + '</span><span class="mon">' + b + '월</span>' +
+        '<span class="geuk">' + esc(m.g) + ' <em class="han">' + (GKH[m.g] || '') + '</em></span>' +
+        '<span class="cnt zero">빈칸</span></div></article>';
+    }
+    return '<article class="slot is-filled e-' + j.e + '" id="slot-' + b + '" data-branch="' + b + '">' +
+      '<div class="slot-head"><span class="br han">' + BRH[b] + '</span><span class="mon">' + b + '월</span>' +
+      '<span class="geuk">' + esc(m.g) + ' <em class="han">' + (GKH[m.g] || '') + '</em></span>' +
+      '<span class="cnt">' + countText(n) + '</span></div>' +
+      (m.n ? '<div><span class="note">◆ ' + esc(m.n) + '</span></div>' : '') +
+      '<div class="people">' + m.p.map(function(_, gi){ return personPill(j, b, gi); }).join('') + '</div>' +
+      '</article>';
+  }
+
+  /* ---------- views ---------- */
+  function stemTile(s){
+    var pct = Math.round(s._filled / 72 * 100);
+    return '<button type="button" class="stem-tile e-' + s.e + '" data-act="stem" data-stem="' + s.s + '">' +
+      '<span class="seal-glyph han" aria-hidden="true">' + GH[s.s] + '</span>' +
+      '<span class="stem-info"><span class="stem-name">' + s.s + s.e + ' <em class="han">' + EH[s.e] + '</em></span>' +
+      '<span class="stem-sub">' + fmt(s.count) + '명 · ' + s._filled + '/72칸</span>' +
+      '<span class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span></span>' +
+      '</button>';
+  }
+
+  function todayLabel(){
+    var d = new Date();
+    return (d.getMonth() + 1) + '.' + d.getDate();
+  }
+  function pickToday(seed){
+    var list = IDX;
+    var i = seed == null ? Math.floor(Math.random() * list.length) : seed % list.length;
+    return list[i];
+  }
+
+  function todayCard(){
+    var p = state.today;
+    var j = JUJU[p.juju];
+    var m = j.months[p.br];
+    var g = m.p[p.gi] || [p.name];
+    var others = [];
+    m.p.forEach(function(grp){ grp.forEach(function(nm){ if(nm !== p.name) others.push(nm); }); });
+    var same = g.length > 1
+      ? '동일삼주: ' + esc(g.filter(function(x){ return x !== p.name; }).join(', '))
+      : (others.length ? '같은 칸: ' + esc(others.slice(0,4).join(', ')) + (others.length > 4 ? ' 외' : '') : '이 칸에 홀로');
+    return '<section class="block"><div class="today e-' + j.e + '">' +
+      '<div class="today-head"><p class="eyebrow">오늘의 인물 · ' + todayLabel() + '</p>' +
+      '<button type="button" class="reroll" data-act="reroll">다시 뽑기</button></div>' +
+      '<p class="today-name">' + esc(p.name) + '</p>' +
+      '<p class="today-path"><b>' + GH[j.s] + BRH[j.b] + ' ' + j.n + '</b> · ' + p.br + '월(' + esc(m.g) + ')</p>' +
+      '<p class="today-same">' + same + '</p>' +
+      '<button type="button" class="today-open" data-act="juju" data-juju="' + esc(j.n) + '" data-focus="' + p.br + '">이 일주 펼쳐보기 ›</button>' +
+      '</div></section>';
+  }
+
+  function viewHome(){
+    return '<div class="home-cols">' +
+      '<section class="block"><div class="block-head"><h2>천간 열 가지</h2><span class="hint">일주 고르기</span></div>' +
+      '<div class="stem-grid">' + D.stems.map(stemTile).join('') + '</div></section>' +
+      '<div>' + todayCard() +
+      '<section class="block">' + aboutBlock() + '</section></div>' +
+      '</div>';
+  }
+
+  function viewStem(){
+    var s = STEM[state.stem];
+    var jujus = s.jujus.map(function(n){
+      var j = JUJU[n];
+      var dots = BR.map(function(b){ return '<i class="' + (j.months[b]._count ? 'on' : '') + '"></i>'; }).join('');
+      return '<button type="button" class="juju-card e-' + s.e + '" data-act="juju" data-juju="' + esc(j.n) + '">' +
+        '<span class="juju-glyph han" aria-hidden="true">' + GH[j.s] + BRH[j.b] + '</span>' +
+        '<span class="juju-body"><span class="juju-name">' + j.n + ' <em>' + j._people + '명</em></span>' +
+        '<span class="dots" aria-hidden="true">' + dots + '</span></span>' +
+        '<span class="juju-meta">' + j._filled + '/12</span></button>';
+    }).join('');
+    return '<section class="block">' + backBtn() +
+      '<div class="stem-head e-' + s.e + '"><span class="seal-glyph big han" aria-hidden="true">' + GH[s.s] + '</span>' +
+      '<div><h2>' + s.s + s.e + ' <em class="han">' + EH[s.e] + '</em></h2>' +
+      '<p>' + ENAME[s.e] + ' · ' + fmt(s.count) + '명 · 72칸 중 ' + s._filled + '칸</p></div></div>' +
+      '<div class="juju-grid">' + jujus + '</div>' +
+      '<p class="gap-sum" style="margin-top:14px">빈칸이 많은 일주부터 보고 싶다면 표지의 <b>빈칸 찾기</b>를 눌러 주세요.</p>' +
+      '</section>';
+  }
+
+  function viewJuju(){
+    var j = JUJU[state.juju];
+    var focus = state.branch;
+    var plate = BR.map(function(b){
+      var m = j.months[b];
+      return '<button type="button" class="' + (m._count ? 'filled' : 'empty') + '" data-act="jump" data-branch="' + b + '">' +
+        '<span class="ph han">' + BRH[b] + '</span><span class="pc">' + (m._count ? m._count : '·') + '</span></button>';
+    }).join('');
+    var list = BR.filter(function(b){ return state.emptyOnly ? j.months[b]._count === 0 : true; });
+    var slots = list.map(function(b){ return slotCard(j, b); }).join('');
+    var empties = BR.filter(function(b){ return j.months[b]._count === 0; }).map(function(b){ return b + '월'; });
+    var i = j._i;
+    var prev = ORDER[i-1] ? JUJU[ORDER[i-1]] : null;
+    var next = ORDER[i+1] ? JUJU[ORDER[i+1]] : null;
+    var steps = '<div class="steps">' +
+      (prev ? '<button type="button" data-act="juju" data-juju="' + esc(prev.n) + '"><span class="k">‹ 이전</span><span class="v">' + prev.n + '</span></button>' : '<span></span>') +
+      (next ? '<button type="button" data-act="juju" data-juju="' + esc(next.n) + '"><span class="k">다음 ›</span><span class="v">' + next.n + '</span></button>' : '') +
+      '</div>';
+    return '<section class="block">' + backBtn('stem', j.s) +
+      '<div class="juju-head e-' + j.e + '">' +
+        '<span class="seal-glyph big han" aria-hidden="true">' + GH[j.s] + BRH[j.b] + '</span>' +
+        '<div><h2>' + j.n + '</h2>' +
+        '<p>' + j.s + j.e + ' · 12칸 중 ' + j._filled + '칸 채움 · ' + j._people + '명' +
+        (empties.length ? ' · 빈칸 ' + empties.join(', ') : ' · 빈칸 없음') + '</p></div></div>' +
+      '<div class="plate" role="group" aria-label="월 바로가기">' + plate + '</div>' +
+      '<div class="seg" role="group" aria-label="보기 방식">' +
+        '<button type="button" class="' + (state.emptyOnly ? '' : 'on') + '" aria-pressed="' + (!state.emptyOnly) + '" data-act="show-all">전체 보기</button>' +
+        '<button type="button" class="' + (state.emptyOnly ? 'on' : '') + '" aria-pressed="' + state.emptyOnly + '" data-act="show-empty">빈칸만 보기 (' + empties.length + ')</button>' +
+      '</div>' +
+      '<div class="slot-list">' + (slots || '<p class="empty-note">이 일주에는 빈칸이 없습니다.</p>') + '</div>' +
+      steps + '</section>';
+  }
+
+  function viewGaps(){
+    var rows = D.jujus.filter(function(j){ return j._filled < 12; }).slice().sort(function(a,b){
+      var ea = 12 - a._filled, eb = 12 - b._filled;
+      return eb - ea || a._i - b._i;
+    });
+    var body = rows.map(function(j){
+      var empties = BR.filter(function(b){ return j.months[b]._count === 0; }).map(function(b){
+        return '<span>' + b + '월 ' + (GKH[j.months[b].g] || '') + '</span>';
+      }).join('');
+      return '<button type="button" class="gap-row e-' + j.e + '" data-act="juju" data-juju="' + esc(j.n) + '" data-empty="1">' +
+        '<span class="gh han">' + GH[j.s] + BRH[j.b] + '</span>' +
+        '<span class="gap-body"><span class="gap-top">' + j.n + ' <em>' + (12 - j._filled) + '칸 비어 있음</em></span>' +
+        '<span class="gap-months">' + empties + '</span></span></button>';
+    }).join('');
+    return '<section class="block">' + backBtn() +
+      '<div class="block-head"><h2>빈칸 ' + (720 - TOTAL_FILLED) + '칸</h2><span class="hint">많이 빈 순서</span></div>' +
+      '<p class="gap-sum">아직 인물이 없는 일주·월 조합입니다. 누르면 그 일주의 빈칸만 모아 봅니다.</p>' +
+      body + '</section>';
+  }
+
+  function viewSearch(){
+    var q = state.q, nq = norm(q);
+    if(!nq) return viewHome();
+    var people = IDX.filter(function(p){ return p.low.indexOf(nq) !== -1; });
+    var jujus = D.jujus.filter(function(j){
+      return norm(j.n).indexOf(nq) !== -1 || norm(j.n.replace('일주','')) === nq;
+    });
+    var stems = D.stems.filter(function(s){ return norm(s.s + s.e).indexOf(nq) !== -1; });
+    var slots = [];
+    BR.forEach(function(b){
+      if(nq.indexOf('월') !== -1 && nq.replace('월','') !== b) return;
+      if(nq.indexOf('월') === -1 && nq.length < 2) return;
+      D.jujus.forEach(function(j){
+        var m = j.months[b];
+        var g = norm(m.g);
+        if(g.indexOf(nq) !== -1 && m._count > 0) slots.push({j:j, b:b, m:m});
+      });
+    });
+    if(nq.indexOf('월') !== -1){
+      var bch = nq.replace('월','');
+      if(bch.length === 1 && BR.indexOf(bch) !== -1){
+        slots = D.jujus.map(function(j){ return {j:j, b:bch, m:j.months[bch]}; }).filter(function(x){ return x.m._count > 0; });
+      }
+    }
+
+    var out = '';
+    function head(t, n){ return '<div class="res-head"><h3>' + t + '</h3><span>' + n + '</span></div>'; }
+
+    if(!people.length && !jujus.length && !stems.length && !slots.length){
+      return '<div class="nothing"><b>“' + esc(q) + '” 에 해당하는 기록이 없습니다</b>이름·일주(예: 갑자)·격국(예: 정인격)으로 다시 찾아보세요.</div>';
+    }
+
+    if(people.length){
+      var shown = people.slice(0, 60);
+      out += '<div class="res-group">' + head('인물', people.length + '명') + '<div class="res-list">' +
+        shown.map(function(p){
+          var j = JUJU[p.juju], m = j.months[p.br], g = m.p[p.gi];
+          var others = [];
+          m.p.forEach(function(grp){ grp.forEach(function(nm){ if(nm !== p.name) others.push(nm); }); });
+          var twin = g.length > 1;
+          return '<button type="button" class="res" data-act="person" data-juju="' + esc(j.n) + '" data-branch="' + p.br + '" data-g="' + p.gi + '">' +
+            '<span class="r1"><span class="rname">' + hi(p.name, q) + '</span>' + (twin ? '<span class="badge">동일삼주</span>' : '') + '</span>' +
+            '<span class="rpath"><span class="jh han">' + GH[j.s] + BRH[j.b] + '</span>' + j.n + ' · ' + p.br + '월(' + esc(m.g) + ')</span>' +
+            (others.length ? '<span class="rshare">같은 칸: ' + esc(others.join(', ')) + '</span>' : '') +
+            '</button>';
+        }).join('') + '</div>' +
+        (people.length > shown.length ? '<button type="button" class="more" data-act="noop">' + (people.length - 60) + '명 더 있습니다 — 검색어를 좁혀 보세요</button>' : '') +
+        '</div>';
+    }
+    if(stems.length){
+      out += '<div class="res-group">' + head('천간', stems.length + '') + '<div class="res-list">' +
+        stems.map(function(s){
+          return '<button type="button" class="res e-' + s.e + '" data-act="stem" data-stem="' + s.s + '">' +
+            '<span class="r1"><span class="stemchip">' + s.s + s.e + ' ' + EH[s.e] + '</span></span>' +
+            '<span class="rpath">' + fmt(s.count) + '명 · 72칸 중 ' + s._filled + '칸</span></button>';
+        }).join('') + '</div></div>';
+    }
+    if(jujus.length){
+      out += '<div class="res-group">' + head('일주', jujus.length + '') + '<div class="res-list">' +
+        jujus.map(function(j){
+          return '<button type="button" class="res e-' + j.e + '" data-act="juju" data-juju="' + esc(j.n) + '">' +
+            '<span class="r1"><span class="rname">' + j.n + '</span><span class="badge" style="background:var(--c);color:var(--ci)">' + GH[j.s] + BRH[j.b] + '</span></span>' +
+            '<span class="rpath">' + j._people + '명 · 12칸 중 ' + j._filled + '칸</span></button>';
+        }).join('') + '</div></div>';
+    }
+    if(slots.length){
+      var s2 = slots.slice(0, 40);
+      out += '<div class="res-group">' + head('격국·월', slots.length + '칸') + '<div class="res-list">' +
+        s2.map(function(x){
+          var names = [];
+          x.m.p.forEach(function(grp){ names.push(grp.join('=')); });
+          return '<button type="button" class="res e-' + x.j.e + '" data-act="juju" data-juju="' + esc(x.j.n) + '" data-focus="' + x.b + '">' +
+            '<span class="r1"><span class="rname">' + x.b + '월 · ' + esc(x.m.g) + '</span><span class="badge" style="background:var(--c);color:var(--ci)">' + GH[x.j.s] + BRH[x.j.b] + '</span></span>' +
+            '<span class="rpath">' + x.j.n + ' · ' + x.m._count + '명</span>' +
+            '<span class="rshare">' + esc(names.slice(0,5).join(', ')) + (names.length > 5 ? ' 외' : '') + '</span></button>';
+        }).join('') + '</div>' +
+        (slots.length > s2.length ? '<p class="gap-sum" style="margin-top:8px">' + (slots.length - 40) + '칸 더 있습니다 — 일주나 격국 이름을 함께 넣어 보세요.</p>' : '') +
+        '</div>';
+    }
+    return out;
+  }
+
+  function aboutBlock(){
+    return '<details class="about"><summary>이 도감에 대하여</summary><div class="body">' +
+      '<p>일주는 태어난 날의 간지(60갑자), 월은 태어난 달의 지지이며, 괄호 안은 그 달에 성립하는 격국입니다. 한 칸(일주 × 월)에 그 조합을 가진 인물이 모여 있습니다.</p>' +
+      '<p><b>동일삼주</b> 표시는 원문에서 <span class="han">=</span> 로 묶인 사람들로, 같은 생년월일 묶음입니다. 이름 앞의 <b>故</b>와 소속 표기는 원문 그대로 두었습니다.</p>' +
+      '<p>수록 <b>' + fmt(TOTAL_PEOPLE) + '명</b> · 60갑자 × 12월 = 720칸 중 <b>' + TOTAL_FILLED + '칸</b> 채움, <b>' + (720 - TOTAL_FILLED) + '칸</b> 비어 있습니다. 원문: <a href="https://m.blog.naver.com/taeyjn/224398871604" target="_blank" rel="noopener">토르의 인물도감 · 일주별 월별 인물도감</a>.</p>' +
+      '</div></details>';
+  }
+
+  function backBtn(kind, arg){
+    if(kind === 'stem'){
+      if(state.fromMy) return '<button type="button" class="back" data-act="tab-my">‹ 내 일주로</button>';
+      return '<button type="button" class="back" data-act="stem" data-stem="' + esc(arg) + '">‹ ' + esc(arg) + ' 일주 목록</button>';
+    }
+    return '<button type="button" class="back" data-act="home">‹ 도감 표지</button>';
+  }
+
+  /* ================= 내 일주 찾기 (만세력 계산 + 인물도감 매칭) ================= */
+  var MY_KEY = 'atlas.birth.v1';
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function daysIn(y, m){ return new Date(y, m, 0).getDate(); }
+
+  function readBirth(){
+    try{
+      var raw = window.localStorage.getItem(MY_KEY);
+      if(!raw) return null;
+      var o = JSON.parse(raw);
+      if(!o || !o.y || !o.m || !o.d) return null;
+      return { y:o.y|0, m:o.m|0, d:o.d|0, hh:(o.hh == null ? -1 : o.hh|0), mm:(o.mm|0)||0 };
+    }catch(e){ return null; }
+  }
+  function writeBirth(b){
+    try{ window.localStorage.setItem(MY_KEY, JSON.stringify(b)); }catch(e){}
+  }
+  function clearBirth(){
+    try{ window.localStorage.removeItem(MY_KEY); }catch(e){}
+  }
+
+  function computeMy(b){
+    var res = SAJU.calc(b);
+    if(state.yaja && b.hh === 23){          /* 야자시설: 23시 이후를 다음 날 일주로 */
+      var jd = SAJU.jdn(b.y, b.m, b.d) + 1;
+      res.day = SAJU.pillar(((jd + 49) % 60 + 60) % 60);
+      res.dayShifted = true;
+      res.shiftedYMD = SAJU.ymd(jd);
+    }
+    return { b:b, res:res };
+  }
+
+  function todayPillar(){
+    var n = new Date();
+    var y = n.getFullYear(), m = n.getMonth() + 1, d = n.getDate();
+    var p = SAJU.pillar(((SAJU.jdn(y, m, d) + 49) % 60 + 60) % 60);
+    p.month = SAJU.monthAt(y, SAJU.jdKST(y, m, d, n.getHours(), n.getMinutes())).branch;
+    return p;
+  }
+
+  /* ---------- 입력 카드 ---------- */
+  function pickerCard(){
+    var b = state.draft;
+    var years = '', months = '', days = '', hours = '', mins = '';
+    for(var y = 2026; y >= 1940; y--)
+      years += '<option value="' + y + '"' + (y === b.y ? ' selected' : '') + '>' + y + '년</option>';
+    for(var m = 1; m <= 12; m++)
+      months += '<option value="' + m + '"' + (m === b.m ? ' selected' : '') + '>' + m + '월</option>';
+    var dim = daysIn(b.y, b.m);
+    for(var d = 1; d <= dim; d++)
+      days += '<option value="' + d + '"' + (d === Math.min(b.d, dim) ? ' selected' : '') + '>' + d + '일</option>';
+    hours += '<option value="-1"' + (b.hh < 0 ? ' selected' : '') + '>모름</option>';
+    for(var h = 0; h < 24; h++)
+      hours += '<option value="' + h + '"' + (h === b.hh ? ' selected' : '') + '>' + pad2(h) + '시' + (h === 23 ? ' (야자시)' : '') + '</option>';
+    for(var mi = 0; mi < 60; mi++)
+      mins += '<option value="' + mi + '"' + (mi === (b.mm || 0) ? ' selected' : '') + '>' + pad2(mi) + '분</option>';
+
+    return '<div class="pick-card">' +
+      '<div class="pick-row three">' +
+        '<label>태어난 해<select data-k="y" aria-label="태어난 해">' + years + '</select></label>' +
+        '<label>월<select data-k="m" aria-label="태어난 월">' + months + '</select></label>' +
+        '<label>일<select data-k="d" aria-label="태어난 일">' + days + '</select></label>' +
+      '</div>' +
+      '<div class="pick-row ' + (b.hh >= 0 ? 'two' : '') + '">' +
+        '<label>태어난 시각 <em>선택</em><select data-k="hh" aria-label="태어난 시각">' + hours + '</select></label>' +
+        (b.hh >= 0 ? '<label>분<select data-k="mm" aria-label="태어난 분">' + mins + '</select></label>' : '') +
+      '</div>' +
+      '<button type="button" class="go-btn" data-act="find">내 일주 찾기</button>' +
+      '<p class="pick-note">양력 생일 기준 · 1940–2026년 · 시각을 모르면 정오로 봅니다</p>' +
+      '</div>';
+  }
+
+  /* ---------- 결과 카드 ---------- */
+  function resultCard(){
+    var my = state.my, r = my.res, b = my.b;
+    var term = r.term, next = r.next;
+    var m = JUJU[r.day.name].months[r.month];
+    var t1 = term.m + '월 ' + term.d + '일 ' + pad2(term.hh) + ':' + pad2(term.mm);
+    var t2 = next ? (next.m + '월 ' + next.d + '일 ' + pad2(next.hh) + ':' + pad2(next.mm)) : '';
+    var gk = m.g, gkh = GKH[gk] || '';
+    var dayKo = r.day.stem + r.day.elem, brKo = r.day.branch + r.day.elemBr;
+
+    /* 태어난 날에 절기가 들면 시각에 따라 달이 갈린다 */
+    var onTerm = null;
+    if(next && next.y === b.y && next.m === b.m && next.d === b.d) onTerm = next;
+    else if(term.y === b.y && term.m === b.m && term.d === b.d) onTerm = term;
+    var onTime = onTerm ? (onTerm === next ? t2 : t1) : '';
+    var beforeBr = onTerm ? SAJU.monthAt(onTerm.y, onTerm.jd - 0.01).branch : null;
+
+    var note = '';
+    if(onTerm && !r.knownTime){
+      note = '<p class="notice">절기 경계일이에요. ' + esc(onTerm.name) + ' ' + esc(onTime) +
+        ' 전에 태어났으면 <b>' + esc(beforeBr) + '월</b>, 뒤면 <b>' + esc(onTerm.branch) + '월</b>입니다.' +
+        ' 시각을 넣으면 정확히 가려 드립니다.</p>';
+    }else if(onTerm && r.knownTime){
+      note = '<p class="notice">태어난 날에 절기가 들었어요. ' + esc(onTerm.name) + ' ' + esc(onTime) +
+        (r.jd >= onTerm.jd ? ' 이후' : ' 이전') + '이라 <b>' + esc(r.month) + '월</b>로 봤습니다.</p>';
+    }
+    if(b.hh === 23){
+      note += '<div class="notice yaja"><span>23시 이후(야자시)라, 일주를 다음 날로 보는 학파도 있어요.</span>' +
+        '<button type="button" data-act="yaja">' + (state.yaja ? '원래 날짜로' : '다음 날 일주로') + '</button></div>';
+    }
+
+    return '<div class="res-card e-' + r.day.elem + '">' +
+        '<div class="res-head">' +
+          '<span class="res-glyph han" aria-hidden="true">' + r.day.han + '</span>' +
+          '<div class="res-id">' +
+            '<p class="res-name">' + esc(r.day.name) + '</p>' +
+            '<p class="res-sub">일간 ' + esc(dayKo + '(' + r.day.stemH + EH[r.day.elem] + ')') + ' · 일지 ' + esc(brKo + '(' + r.day.branchH + EH[r.day.elemBr] + ')') + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="res-badges">' +
+          '<span class="rbadge">' + esc(r.month) + '월 <em class="han">' + BRH[r.month] + '</em></span>' +
+          (gk ? '<span class="rbadge">' + esc(gk) + (gkh ? ' <em class="han">' + gkh + '</em>' : '') + '</span>' : '') +
+          '<span class="rbadge plain">' + esc(r.year.stem + r.year.branch + '년') + ' <em class="han">' + r.year.han + '</em></span>' +
+          (r.dayShifted ? '<span class="rbadge plain">다음 날 기준</span>' : '') +
+        '</div>' +
+        '<p class="term-line">' + esc(r.month) + '월(<span class="han">' + BRH[r.month] + '</span>)은 <b>' + esc(term.name) + ' ' + esc(t1) + '</b>' +
+          (t2 ? '부터 <b>' + esc(next.name) + ' ' + esc(t2) + '</b>까지' : '부터') + ' — 이 사이에 태어나 ' + esc(r.month) + '월로 봅니다.</p>' +
+        note +
+      '</div>';
+  }
+
+  function funnelBlock(){
+    return '<section class="block">' +
+      '<div class="funnel">' +
+        '<a class="primary" href="https://www.postype.com/@sajusam" target="_blank" rel="noopener">🔮 이 일주, 2027 정미년 운세 · 1:1 상담 보기</a>' +
+        '<a class="ghost" href="https://m.blog.naver.com/taeyjn" target="_blank" rel="noopener">📖 토르의 인물도감 블로그 더 보기</a>' +
+      '</div>' +
+      '<p class="funnel-note">2027 정미년(丁未)은 내 일주의 천간·지지와 만나는 해라, 같은 일주라도 흐름이 달라집니다.</p>' +
+      '</section>';
+  }
+
+  function aboutSaju(){
+    return '<details class="about"><summary>이 계산은 어떻게 하나요</summary><div class="body">' +
+      '<p><b>일주</b>는 태어난 날의 간지입니다. 그레고리력 날짜를 율리우스일(JDN)로 바꿔 (JDN+49)를 60으로 나눈 나머지로 60갑자를 정합니다. 자정(0시)에 바뀝니다.</p>' +
+      '<p><b>월지</b>는 달력의 달이 아니라 절기로 바뀝니다. 태양의 겉보기 황경을 계산해 입춘·경칩·청명 … 소한의 순간을 구하고, 입춘 뒤는 인월, 소한 뒤는 축월로 배정합니다. 절입 시각은 한국천문연구원 월력요항 표와 1분 이내로 맞습니다.</p>' +
+      '<p>시각을 넣지 않으면 정오를 기준으로 보고, 절기 경계일이면 앞뒤 달이 갈릴 수 있다고 알려 드립니다. 23시 이후는 일주를 다음 날로 보는 야자시설을 켜고 끌 수 있습니다.</p>' +
+      '</div></details>';
+  }
+
+  function viewMy(){
+    var today = todayPillar();
+    var now = new Date();
+    var my = state.my, r = my ? my.res : null;
+    var j = r ? JUJU[r.day.name] : null;
+    var slot = r ? j.months[r.month] : null;
+    var html = '';
+
+    html += '<section class="block my-hero">' + backBtn() +
+        '<p class="eyebrow">내 일주 찾기 · 萬歲曆</p>' +
+        '<h2 class="my-title">생년월일로 <span class="han">日柱</span>와 <span class="han">月支</span>를 찾고,<br>같은 칸의 인물을 만나 보세요</h2>' +
+        '<p class="my-today">오늘 ' + (now.getMonth() + 1) + '.' + now.getDate() + '은 <b>' + esc(today.name) + '</b> · ' + esc(today.month) + '월</p>' +
+      '</section>';
+
+    html += '<div class="my-cols">';
+    html += '<section class="block">' + pickerCard() + '</section>';
+    if(r) html += '<section class="block my-res-block">' + resultCard() + '</section>';
+    html += '</div>';
+
+    if(r){
+      html += '<section class="block">' +
+        '<div class="block-head"><h2>나와 같은 칸</h2><span class="hint">일주 · 월지 모두 같음</span></div>' +
+        (slot._count
+          ? '<div class="people">' + slot.p.map(function(_, gi){ return personPill(j, r.month, gi); }).join('') + '</div>' +
+            '<p class="gap-sum" style="margin-top:8px">' + esc(r.day.name) + ' × ' + esc(r.month) + '월(' + esc(slot.g) + ')에 함께 있는 ' + slot._count + '명입니다. 이름을 누르면 상세가 열립니다.</p>'
+          : '<p class="empty-note">이 칸은 아직 비어 있어요. 대신 같은 일주 인물을 아래에서 볼 수 있습니다.</p>') +
+        '</section>';
+      html += '<section class="block">' +
+        '<div class="block-head"><h2>같은 ' + esc(r.day.name) + ' 유명인</h2><span class="hint">' + j._people + '명 · 월별</span></div>' +
+        '<div class="mchips">' + BR.filter(function(bb){ return j.months[bb]._count > 0; }).map(function(bb){
+            return '<button type="button" class="mchip' + (bb === r.month ? ' on' : '') + '" data-act="my-juju" data-juju="' + esc(j.n) + '" data-branch="' + bb + '">' +
+              '<span class="han">' + BRH[bb] + '</span>' + j.months[bb]._count + '</button>';
+          }).join('') + '</div>' +
+        '<button type="button" class="wide-btn" data-act="my-juju" data-juju="' + esc(j.n) + '" data-branch="' + r.month + '">' + esc(r.day.name) + ' 도판 전체 보기 ›</button>' +
+        '<div class="res-foot"><button type="button" class="link-btn" data-act="reset-birth">다른 생일로 찾기</button></div>' +
+        '</section>';
+    }else{
+      html += '<section class="block">' + aboutSaju() + '</section>';
+    }
+    return html;
+  }
+
+  /* ---------- render ---------- */
+  var viewEl = document.getElementById('view');
+  var qInput = document.getElementById('q');
+  var clearBtn = document.querySelector('.clear');
+
+  function render(){
+    var html;
+    if(state.q.trim()) html = '<div class="block">' + viewSearch() + '</div>';
+    else if(state.view === 'home') html = viewHome();
+    else if(state.view === 'stem') html = viewStem();
+    else if(state.view === 'juju') html = viewJuju();
+    else if(state.view === 'gaps') html = viewGaps();
+    else if(state.view === 'my') html = viewMy();
+    else html = viewHome();
+    viewEl.innerHTML = html;
+    clearBtn.hidden = !state.q;
+    var onMy = state.view === 'my' && !state.q.trim();
+    var sb = document.querySelector('.searchbar');
+    if(sb) sb.hidden = onMy;
+    var sf = document.getElementById('staticFunnel');
+    if(sf) sf.hidden = !(onMy && state.my);
+    var tA = document.getElementById('tabAtlas'), tM = document.getElementById('tabMy');
+    if(tA && tM){
+      tA.classList.toggle('on', !onMy); tA.setAttribute('aria-selected', String(!onMy));
+      tM.classList.toggle('on', onMy); tM.setAttribute('aria-selected', String(onMy));
+    }
+  }
+
+  function go(view, opts){
+    opts = opts || {};
+    state.view = view;
+    if(opts.stem !== undefined) state.stem = opts.stem;
+    if(opts.juju !== undefined) state.juju = opts.juju;
+    state.branch = opts.focus || null;
+    if(opts.emptyOnly !== undefined) state.emptyOnly = opts.emptyOnly;
+    if(view !== 'home') state.returnView = view;
+    state.q = '';
+    if(qInput) qInput.value = '';
+    render();
+    if(view !== 'juju' || !opts.keepScroll) window.scrollTo({ top: 0, behavior: 'auto' });
+    if(opts.focus){
+      requestAnimationFrame(function(){
+        var el = document.getElementById('slot-' + opts.focus);
+        if(el){
+          el.scrollIntoView({ block:'center', behavior:'smooth' });
+          el.animate ? el.animate([{background:'var(--seal-soft)'},{background:'var(--seal-soft)'},{background:getComputedStyle(el).backgroundColor}], {duration:1600}) : null;
+        }
+      });
+    }
+  }
+
+  /* ---------- sheet ---------- */
+  var sheetWrap = document.getElementById('sheetWrap');
+  function openPerson(jujuName, br, gi){
+    var j = JUJU[jujuName];
+    var m = j.months[br];
+    var g = m.p[gi] || [];
+    var idx = gi;
+    var same = m.p.filter(function(_, i){ return i !== idx; });
+    var html = '<div class="sheet-grip" aria-hidden="true"></div>' +
+      '<p class="s-name" id="sheetName">' + esc(g.join(' = ')) + '</p>' +
+      '<p class="s-path"><span class="jh han">' + GH[j.s] + BRH[j.b] + '</span>' + j.n +
+        ' · ' + br + '월 <span class="han">' + BRH[br] + '</span> · ' + esc(m.g) + ' <span class="han" style="font-size:12px;color:var(--ink-faint)">' + (GKH[m.g] || '') + '</span></p>' +
+      (g.length > 1 ? '<div class="s-block"><div class="s-label">동일삼주</div><div class="people">' +
+        g.map(function(nm){ return '<span class="person twin"><span>' + esc(nm) + '</span></span>'; }).join('') +
+        '</div><p class="s-note">원문에서 같은 생년월일로 묶여 <span class="han">=</span> 로 표기된 사람들입니다.</p></div>' : '') +
+      (same.length ? '<div class="s-block"><div class="s-label">같은 칸 · ' + br + '월(' + esc(m.g) + ')</div><div class="people">' +
+        same.map(function(grp){
+          return grp.map(function(nm){ return '<span class="person"><span>' + esc(nm) + '</span></span>'; }).join('');
+        }).join('') + '</div></div>' : '') +
+      (m.n ? '<div class="s-block"><span class="note">◆ ' + esc(m.n) + '</span></div>' : '') +
+      '<div class="s-actions"><button type="button" class="primary" data-act="open-juju" data-juju="' + esc(j.n) + '" data-branch="' + br + '">이 일주 펼쳐보기</button>' +
+      '<button type="button" data-act="close-sheet">닫기</button></div>';
+    document.getElementById('sheet').innerHTML = html;
+    sheetWrap.hidden = false;
+  }
+  function closeSheet(){ sheetWrap.hidden = true; }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function(ev){
+    var t = ev.target.closest('[data-act]');
+    if(!t) return;
+    var act = t.getAttribute('data-act');
+    if(act === 'stem' || act === 'juju' || act === 'open-juju' || act === 'home' || act === 'tab-home' || act === 'gaps') state.fromMy = false;
+    if(act === 'stem'){ closeSheet(); go('stem', { stem: t.getAttribute('data-stem') }); }
+    else if(act === 'juju'){
+      var nm = t.getAttribute('data-juju');
+      var fj = JUJU[nm];
+      closeSheet();
+      go('juju', { juju: nm, stem: fj.s, focus: t.getAttribute('data-focus') || undefined,
+        emptyOnly: t.getAttribute('data-empty') === '1' ? true : false });
+    }
+    else if(act === 'jump'){
+      var b = t.getAttribute('data-branch');
+      var el = document.getElementById('slot-' + b);
+      if(el) el.scrollIntoView({ block:'center', behavior:'smooth' });
+      if(state.emptyOnly){
+        state.emptyOnly = false; render();
+        requestAnimationFrame(function(){ var e2 = document.getElementById('slot-' + b); if(e2) e2.scrollIntoView({block:'center'}); });
+      }
+    }
+    else if(act === 'home'){ closeSheet(); state.view = 'home'; state.q = ''; qInput.value = ''; render(); window.scrollTo({top:0}); }
+    else if(act === 'gaps'){ closeSheet(); go('gaps'); }
+    else if(act === 'tab-home'){ closeSheet(); state.view = 'home'; state.q = ''; qInput.value = ''; render(); window.scrollTo({top:0}); }
+    else if(act === 'tab-my'){ closeSheet(); state.view = 'my'; state.q = ''; qInput.value = ''; state.fromMy = false; render(); window.scrollTo({top:0}); }
+    else if(act === 'find'){ state.my = computeMy(state.draft); writeBirth(state.draft); render(); }
+    else if(act === 'my-juju'){
+      var mj = t.getAttribute('data-juju');
+      state.fromMy = true;
+      closeSheet();
+      go('juju', { juju: mj, stem: JUJU[mj].s, focus: t.getAttribute('data-branch') || undefined });
+    }
+    else if(act === 'yaja'){ state.yaja = !state.yaja; state.my = computeMy(state.draft); render(); }
+    else if(act === 'reset-birth'){ clearBirth(); state.my = null; render(); }
+    else if(act === 'show-all'){ state.emptyOnly = false; render(); }
+    else if(act === 'show-empty'){ state.emptyOnly = true; render(); }
+    else if(act === 'person'){ openPerson(t.getAttribute('data-juju'), t.getAttribute('data-branch'), Number(t.getAttribute('data-g'))); }
+    else if(act === 'open-juju'){
+      var jn = t.getAttribute('data-juju'), bb = t.getAttribute('data-branch');
+      closeSheet(); go('juju', { juju: jn, stem: JUJU[jn].s, focus: bb });
+    }
+    else if(act === 'close-sheet'){ closeSheet(); }
+    else if(act === 'reroll'){ state.today = pickToday(null); render(); }
+    else if(act === 'clear-q'){ qInput.value = ''; state.q = ''; render(); qInput.focus(); }
+    else if(act === 'noop'){ return; }
+  });
+
+  qInput.addEventListener('input', function(){
+    state.q = qInput.value;
+    render();
+  });
+  document.addEventListener('change', function(ev){
+    var el = ev.target;
+    if(!el || !el.getAttribute || !el.getAttribute('data-k')) return;
+    var k = el.getAttribute('data-k'), v = Number(el.value), d = state.draft;
+    if(!d) return;
+    if(k === 'y'){ d.y = v; }
+    else if(k === 'm'){ d.m = v; }
+    else if(k === 'd'){ d.d = v; }
+    else if(k === 'hh'){ d.hh = v; }
+    else if(k === 'mm'){ d.mm = v; }
+    var dim = daysIn(d.y, d.m);
+    if(d.d > dim) d.d = dim;
+    if(state.my) state.my = computeMy(d);
+    render();
+  });
+
+  qInput.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape'){ qInput.value = ''; state.q = ''; render(); qInput.blur(); }
+  });
+  document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape' && !sheetWrap.hidden) closeSheet();
+  });
+
+  /* ---------- boot ---------- */
+  document.getElementById('statPeople').textContent = fmt(TOTAL_PEOPLE);
+  document.getElementById('statFilled').textContent = fmt(TOTAL_FILLED);
+  document.getElementById('statEmpty').textContent = fmt(720 - TOTAL_FILLED);
+  (function seedToday(){
+    var now = new Date();
+    var key = now.getFullYear() * 1000 + (now.getMonth() + 1) * 40 + now.getDate();
+    state.today = pickToday(key * 977 % IDX.length);
+  })();
+
+  /* 내 일주 찾기: 저장된 생일이 있으면 그 결과로 시작하고, 기본값은 비공개용 중립 날짜 */
+  var savedBirth = readBirth();
+  state.draft = savedBirth || { y:2000, m:1, d:1, hh:-1, mm:0 };
+  state.my = savedBirth ? computeMy(savedBirth) : null;
+  render();
+})();
+</script>
+</body>
+</html>
