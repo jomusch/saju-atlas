@@ -6,15 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f7f0e2">
 <title>일주별 월별 인물도감 · 내 일주 찾기</title>
-<meta name="description" content="60갑자 × 12월, 720칸에 담긴 인물 도감. 생년월일로 내 일주와 월지, 같은 칸에 든 인물까지 찾아봅니다.">
+<meta name="description" content="60갑자 × 12월, 1,410명을 담은 인물 도감. 생년월일로 내 일주와 월지, 같은 칸에 든 인물까지 찾아봅니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="일주별 월별 인물도감">
 <meta property="og:title" content="일주별 월별 인물도감 · 내 일주 찾기">
-<meta property="og:description" content="60갑자 × 12월, 720칸에 담긴 인물 도감. 생년월일로 내 일주와 월지, 같은 칸에 든 인물까지 찾아봅니다.">
+<meta property="og:description" content="60갑자 × 12월, 1,410명을 담은 인물 도감. 생년월일로 내 일주와 월지, 같은 칸에 든 인물까지 찾아봅니다.">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="일주별 월별 인물도감 · 내 일주 찾기">
-<meta name="twitter:description" content="60갑자 × 12월, 720칸에 담긴 인물 도감. 생년월일로 내 일주를 찾아보세요.">
+<meta name="twitter:description" content="60갑자 × 12월, 1,410명을 담은 인물 도감. 생년월일로 내 일주를 찾아보세요.">
 <style>
   :root{
     --paper:#f7f0e2;
@@ -104,14 +104,10 @@
     border-radius:3px;transform:rotate(-5deg);opacity:.93;
     box-shadow:inset 0 0 0 2px rgba(255,255,255,.22), 0 1px 0 rgba(0,0,0,.12);
   }
-  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:16px;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line)}
-  .stat{display:flex;flex-direction:column;gap:1px;padding:9px 2px 10px;border-right:1px solid var(--line);min-width:0}
-  .stat:last-child{border-right:0}
+  .stats{display:flex;align-items:baseline;gap:5px;margin-top:16px;padding:9px 2px 10px;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line)}
+  .stat{display:inline-flex;align-items:baseline;gap:4px;min-width:0}
   .stat .num{font-size:21px;line-height:1.15;color:var(--ink)}
-  .stat .lbl{font-size:10.5px;color:var(--ink-soft);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  button.stat{cursor:pointer}
-  button.stat .num{color:var(--seal)}
-  button.stat .lbl::after{content:" ›";color:var(--seal);font-weight:700}
+  .stat .lbl{font-size:11px;color:var(--ink-soft);letter-spacing:.02em;white-space:nowrap}
 
   /* ---------- search ---------- */
   .searchbar{position:sticky;top:0;z-index:30;padding:9px 16px;background:var(--paper);border-bottom:1px solid var(--line)}
@@ -146,8 +142,6 @@
   .stem-name{font-family:'Hahmlet','Noto Serif KR',serif;font-size:14.5px;display:flex;align-items:baseline;gap:4px;white-space:nowrap}
   .stem-name em{font-size:10px;color:var(--ink-faint);letter-spacing:.02em}
   .stem-sub{font-size:10.5px;color:var(--ink-soft);white-space:nowrap}
-  .bar{display:block;height:2.5px;margin-top:3px;background:var(--line);border-radius:2px;overflow:hidden}
-  .bar i{display:block;height:100%;background:var(--c);border-radius:2px}
 
   /* element colour scoping */
   .e-목{--c:var(--mok);--ci:var(--mok-ink)}
@@ -181,10 +175,6 @@
   .juju-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
   .juju-name{font-size:13.5px;display:flex;align-items:baseline;gap:6px}
   .juju-name em{font-size:11px;color:var(--ink-faint);font-weight:400}
-  .dots{display:grid;grid-template-columns:repeat(12,1fr);gap:2px}
-  .dots i{display:block;height:5px;border-radius:1px;background:var(--line-strong);opacity:.45}
-  .dots i.on{background:var(--c);opacity:1}
-  .juju-meta{flex:none;font-size:11px;color:var(--ink-soft);font-family:'Bodoni Moda',Georgia,serif;letter-spacing:.02em}
 
   /* ---------- juju view ---------- */
   .juju-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:12px}
@@ -201,9 +191,6 @@
   .plate button.empty .ph{color:var(--ink-faint);opacity:.6}
   @supports not (background: color-mix(in srgb, red 10%, white)){ .plate button.filled{background:var(--paper-3)} }
 
-  .seg{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 0 13px;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper-2)}
-  .seg button{padding:7px 4px;text-align:center;font-size:12.5px;color:var(--ink-soft);min-height:34px}
-  .seg button.on{background:var(--ink);color:var(--paper);font-weight:600}
   .slot-list{display:grid;grid-template-columns:1fr;gap:8px}
   .slot{scroll-margin-top:66px;padding:9px 11px 10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
   .slot.is-empty{background:transparent;border-style:dashed;padding:8px 11px}
@@ -215,7 +202,6 @@
   .slot-head .geuk{font-size:11.5px;color:var(--ink-soft);display:flex;align-items:baseline;gap:3px;min-width:0;overflow:hidden}
   .slot-head .geuk em{font-family:'Hahmlet','Noto Serif KR',serif;font-size:10px;color:var(--ink-faint);letter-spacing:.02em;white-space:nowrap}
   .slot-head .cnt{margin-left:auto;flex:none;font-size:10.5px;color:var(--ink-faint)}
-  .slot-head .cnt.zero{color:var(--ink-faint);opacity:.8}
   .note{display:inline-flex;align-items:center;gap:3px;margin-top:6px;padding:2px 6px;border-radius:3px;background:var(--seal-soft);color:var(--seal);font-size:10.5px;font-weight:600}
   .people{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
   .person{display:inline-flex;align-items:center;gap:3px;padding:3.5px 8px;border:1px solid var(--line);border-radius:5px;background:var(--paper-2);font-size:13px;line-height:1.35;min-height:27px}
@@ -252,14 +238,7 @@
   .nothing{padding:30px 8px;text-align:center;color:var(--ink-faint);font-size:13px}
   .nothing b{display:block;color:var(--ink-soft);font-size:14px;margin-bottom:4px;font-weight:600}
 
-  /* ---------- gaps ---------- */
-  .gap-row{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);margin-bottom:7px}
-  .gap-row .gh{font-family:'Hahmlet','Noto Serif KR',serif;font-size:15px;color:var(--c);width:40px;flex:none}
-  .gap-body{min-width:0}
-  .gap-top{display:flex;align-items:baseline;gap:6px;font-size:13px}
-  .gap-top em{font-size:10.5px;color:var(--ink-faint)}
-  .gap-months{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-  .gap-months span{font-size:10.5px;color:var(--seal);border:1px solid var(--seal);border-radius:3px;padding:0 4px;line-height:1.7;opacity:.85}
+  /* ---------- summary note ---------- */
   .gap-sum{margin:2px 0 12px;font-size:12px;color:var(--ink-soft);line-height:1.7}
 
   /* ---------- about ---------- */
@@ -293,7 +272,7 @@
   .sheet .s-note{font-size:11.5px;color:var(--ink-faint);margin-top:10px;line-height:1.6}
 
   @media (hover:hover){
-    .stem-tile:hover,.juju-card:hover,.res:hover,.gap-row:hover{border-color:var(--line-strong);background:var(--paper-2)}
+    .stem-tile:hover,.juju-card:hover,.res:hover{border-color:var(--line-strong);background:var(--paper-2)}
     .person:hover{background:var(--paper-3)}
     .person.twin:hover{background:var(--seal-soft)}
     .reroll:hover{border-color:var(--seal);color:var(--seal)}
@@ -414,9 +393,7 @@
   <h1>일주별 월별<br>인물도감</h1>
   <p class="byline">토르의 인물도감 · 60갑자 × 12월</p>
   <div class="stats" role="group" aria-label="수록 현황">
-    <div class="stat"><span class="num" id="statPeople">—</span><span class="lbl">수록 인물</span></div>
-    <div class="stat"><span class="num" id="statFilled">—</span><span class="lbl">채운 칸 / 720</span></div>
-    <button class="stat" type="button" data-act="gaps"><span class="num" id="statEmpty">—</span><span class="lbl">빈칸 찾기</span></button>
+    <div class="stat"><span class="lbl">수록 인물</span><span class="num" id="statPeople">—</span><span class="lbl">명</span></div>
   </div>
   <button class="my-cta" type="button" data-act="tab-my">
     <span class="g han" aria-hidden="true">命</span>
@@ -448,7 +425,7 @@
   <p class="funnel-note">2027 정미년(丁未)은 내 일주의 천간·지지와 만나는 해라, 같은 일주라도 흐름이 달라집니다.</p>
 </section>
 
-<div class="footer" id="footer">수록 인물 1,410명 · 720칸 중 608칸<br>원문 <a href="https://m.blog.naver.com/taeyjn/224398871604" style="color:var(--seal);text-decoration:underline">토르의 인물도감</a>의 표기를 그대로 옮겼습니다.</div>
+<div class="footer" id="footer">수록 인물 1,410명<br>원문 <a href="https://m.blog.naver.com/taeyjn/224398871604" style="color:var(--seal);text-decoration:underline">토르의 인물도감</a>의 표기를 그대로 옮겼습니다.</div>
 
 <div class="sheet-wrap" id="sheetWrap" hidden>
   <div class="backdrop" data-act="close-sheet"></div>
@@ -680,7 +657,7 @@ var SAJU = (function () {
   var ENAME = {목:'나무',화:'불',토:'흙',금:'쇠',수:'물'};
 
   var JUJU = {}, STEM = {}, ORDER = [], IDX = [];
-  var state = { view:'home', stem:null, juju:null, branch:null, emptyOnly:false, q:'', today:null, returnView:'home',
+  var state = { view:'home', stem:null, juju:null, branch:null, q:'', today:null, returnView:'home',
     draft:null, my:null, yaja:false, fromMy:false };
 
   function esc(s){
@@ -703,7 +680,7 @@ var SAJU = (function () {
   /* ---------- index ---------- */
   D.jujus.forEach(function(j, i){
     j._i = i; ORDER.push(j.n); JUJU[j.n] = j;
-    j._filled = 0; j._people = 0;
+    j._people = 0;
     var seen = {};
     BR.forEach(function(b){
       var m = j.months[b] || {g:'', n:'', p:[]};
@@ -718,17 +695,10 @@ var SAJU = (function () {
       });
       m._count = c;
       j._people += c;
-      if(c > 0) j._filled++;
     });
   });
-  D.stems.forEach(function(s){
-    STEM[s.s] = s;
-    var f = 0;
-    s.jujus.forEach(function(n){ f += JUJU[n]._filled; });
-    s._filled = f;
-  });
+  D.stems.forEach(function(s){ STEM[s.s] = s; });
   var TOTAL_PEOPLE = D.jujus.reduce(function(a,j){ return a + j._people; }, 0);
-  var TOTAL_FILLED = D.jujus.reduce(function(a,j){ return a + j._filled; }, 0);
 
   /* ---------- small pieces ---------- */
   function countText(n){ return n + '명'; }
@@ -747,8 +717,7 @@ var SAJU = (function () {
     if(!n){
       return '<article class="slot is-empty" id="slot-' + b + '" data-branch="' + b + '">' +
         '<div class="slot-head"><span class="br han">' + BRH[b] + '</span><span class="mon">' + b + '월</span>' +
-        '<span class="geuk">' + esc(m.g) + ' <em class="han">' + (GKH[m.g] || '') + '</em></span>' +
-        '<span class="cnt zero">빈칸</span></div></article>';
+        '<span class="geuk">' + esc(m.g) + ' <em class="han">' + (GKH[m.g] || '') + '</em></span></div></article>';
     }
     return '<article class="slot is-filled e-' + j.e + '" id="slot-' + b + '" data-branch="' + b + '">' +
       '<div class="slot-head"><span class="br han">' + BRH[b] + '</span><span class="mon">' + b + '월</span>' +
@@ -761,12 +730,10 @@ var SAJU = (function () {
 
   /* ---------- views ---------- */
   function stemTile(s){
-    var pct = Math.round(s._filled / 72 * 100);
     return '<button type="button" class="stem-tile e-' + s.e + '" data-act="stem" data-stem="' + s.s + '">' +
       '<span class="seal-glyph han" aria-hidden="true">' + GH[s.s] + '</span>' +
       '<span class="stem-info"><span class="stem-name">' + s.s + s.e + ' <em class="han">' + EH[s.e] + '</em></span>' +
-      '<span class="stem-sub">' + fmt(s.count) + '명 · ' + s._filled + '/72칸</span>' +
-      '<span class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span></span>' +
+      '<span class="stem-sub">' + fmt(s.count) + '명</span></span>' +
       '</button>';
   }
 
@@ -813,19 +780,16 @@ var SAJU = (function () {
     var s = STEM[state.stem];
     var jujus = s.jujus.map(function(n){
       var j = JUJU[n];
-      var dots = BR.map(function(b){ return '<i class="' + (j.months[b]._count ? 'on' : '') + '"></i>'; }).join('');
       return '<button type="button" class="juju-card e-' + s.e + '" data-act="juju" data-juju="' + esc(j.n) + '">' +
         '<span class="juju-glyph han" aria-hidden="true">' + GH[j.s] + BRH[j.b] + '</span>' +
-        '<span class="juju-body"><span class="juju-name">' + j.n + ' <em>' + j._people + '명</em></span>' +
-        '<span class="dots" aria-hidden="true">' + dots + '</span></span>' +
-        '<span class="juju-meta">' + j._filled + '/12</span></button>';
+        '<span class="juju-body"><span class="juju-name">' + j.n + ' <em>' + j._people + '명</em></span></span>' +
+        '</button>';
     }).join('');
     return '<section class="block">' + backBtn() +
       '<div class="stem-head e-' + s.e + '"><span class="seal-glyph big han" aria-hidden="true">' + GH[s.s] + '</span>' +
       '<div><h2>' + s.s + s.e + ' <em class="han">' + EH[s.e] + '</em></h2>' +
-      '<p>' + ENAME[s.e] + ' · ' + fmt(s.count) + '명 · 72칸 중 ' + s._filled + '칸</p></div></div>' +
+      '<p>' + ENAME[s.e] + ' · ' + fmt(s.count) + '명</p></div></div>' +
       '<div class="juju-grid">' + jujus + '</div>' +
-      '<p class="gap-sum" style="margin-top:14px">빈칸이 많은 일주부터 보고 싶다면 표지의 <b>빈칸 찾기</b>를 눌러 주세요.</p>' +
       '</section>';
   }
 
@@ -837,9 +801,7 @@ var SAJU = (function () {
       return '<button type="button" class="' + (m._count ? 'filled' : 'empty') + '" data-act="jump" data-branch="' + b + '">' +
         '<span class="ph han">' + BRH[b] + '</span><span class="pc">' + (m._count ? m._count : '·') + '</span></button>';
     }).join('');
-    var list = BR.filter(function(b){ return state.emptyOnly ? j.months[b]._count === 0 : true; });
-    var slots = list.map(function(b){ return slotCard(j, b); }).join('');
-    var empties = BR.filter(function(b){ return j.months[b]._count === 0; }).map(function(b){ return b + '월'; });
+    var slots = BR.map(function(b){ return slotCard(j, b); }).join('');
     var i = j._i;
     var prev = ORDER[i-1] ? JUJU[ORDER[i-1]] : null;
     var next = ORDER[i+1] ? JUJU[ORDER[i+1]] : null;
@@ -851,35 +813,10 @@ var SAJU = (function () {
       '<div class="juju-head e-' + j.e + '">' +
         '<span class="seal-glyph big han" aria-hidden="true">' + GH[j.s] + BRH[j.b] + '</span>' +
         '<div><h2>' + j.n + '</h2>' +
-        '<p>' + j.s + j.e + ' · 12칸 중 ' + j._filled + '칸 채움 · ' + j._people + '명' +
-        (empties.length ? ' · 빈칸 ' + empties.join(', ') : ' · 빈칸 없음') + '</p></div></div>' +
+        '<p>' + j.s + j.e + ' · ' + j._people + '명</p></div></div>' +
       '<div class="plate" role="group" aria-label="월 바로가기">' + plate + '</div>' +
-      '<div class="seg" role="group" aria-label="보기 방식">' +
-        '<button type="button" class="' + (state.emptyOnly ? '' : 'on') + '" aria-pressed="' + (!state.emptyOnly) + '" data-act="show-all">전체 보기</button>' +
-        '<button type="button" class="' + (state.emptyOnly ? 'on' : '') + '" aria-pressed="' + state.emptyOnly + '" data-act="show-empty">빈칸만 보기 (' + empties.length + ')</button>' +
-      '</div>' +
-      '<div class="slot-list">' + (slots || '<p class="empty-note">이 일주에는 빈칸이 없습니다.</p>') + '</div>' +
+      '<div class="slot-list">' + slots + '</div>' +
       steps + '</section>';
-  }
-
-  function viewGaps(){
-    var rows = D.jujus.filter(function(j){ return j._filled < 12; }).slice().sort(function(a,b){
-      var ea = 12 - a._filled, eb = 12 - b._filled;
-      return eb - ea || a._i - b._i;
-    });
-    var body = rows.map(function(j){
-      var empties = BR.filter(function(b){ return j.months[b]._count === 0; }).map(function(b){
-        return '<span>' + b + '월 ' + (GKH[j.months[b].g] || '') + '</span>';
-      }).join('');
-      return '<button type="button" class="gap-row e-' + j.e + '" data-act="juju" data-juju="' + esc(j.n) + '" data-empty="1">' +
-        '<span class="gh han">' + GH[j.s] + BRH[j.b] + '</span>' +
-        '<span class="gap-body"><span class="gap-top">' + j.n + ' <em>' + (12 - j._filled) + '칸 비어 있음</em></span>' +
-        '<span class="gap-months">' + empties + '</span></span></button>';
-    }).join('');
-    return '<section class="block">' + backBtn() +
-      '<div class="block-head"><h2>빈칸 ' + (720 - TOTAL_FILLED) + '칸</h2><span class="hint">많이 빈 순서</span></div>' +
-      '<p class="gap-sum">아직 인물이 없는 일주·월 조합입니다. 누르면 그 일주의 빈칸만 모아 봅니다.</p>' +
-      body + '</section>';
   }
 
   function viewSearch(){
@@ -936,7 +873,7 @@ var SAJU = (function () {
         stems.map(function(s){
           return '<button type="button" class="res e-' + s.e + '" data-act="stem" data-stem="' + s.s + '">' +
             '<span class="r1"><span class="stemchip">' + s.s + s.e + ' ' + EH[s.e] + '</span></span>' +
-            '<span class="rpath">' + fmt(s.count) + '명 · 72칸 중 ' + s._filled + '칸</span></button>';
+            '<span class="rpath">' + fmt(s.count) + '명</span></button>';
         }).join('') + '</div></div>';
     }
     if(jujus.length){
@@ -944,7 +881,7 @@ var SAJU = (function () {
         jujus.map(function(j){
           return '<button type="button" class="res e-' + j.e + '" data-act="juju" data-juju="' + esc(j.n) + '">' +
             '<span class="r1"><span class="rname">' + j.n + '</span><span class="badge" style="background:var(--c);color:var(--ci)">' + GH[j.s] + BRH[j.b] + '</span></span>' +
-            '<span class="rpath">' + j._people + '명 · 12칸 중 ' + j._filled + '칸</span></button>';
+            '<span class="rpath">' + j._people + '명</span></button>';
         }).join('') + '</div></div>';
     }
     if(slots.length){
@@ -968,7 +905,7 @@ var SAJU = (function () {
     return '<details class="about"><summary>이 도감에 대하여</summary><div class="body">' +
       '<p>일주는 태어난 날의 간지(60갑자), 월은 태어난 달의 지지이며, 괄호 안은 그 달에 성립하는 격국입니다. 한 칸(일주 × 월)에 그 조합을 가진 인물이 모여 있습니다.</p>' +
       '<p><b>동일삼주</b> 표시는 원문에서 <span class="han">=</span> 로 묶인 사람들로, 같은 생년월일 묶음입니다. 이름 앞의 <b>故</b>와 소속 표기는 원문 그대로 두었습니다.</p>' +
-      '<p>수록 <b>' + fmt(TOTAL_PEOPLE) + '명</b> · 60갑자 × 12월 = 720칸 중 <b>' + TOTAL_FILLED + '칸</b> 채움, <b>' + (720 - TOTAL_FILLED) + '칸</b> 비어 있습니다. 원문: <a href="https://m.blog.naver.com/taeyjn/224398871604" target="_blank" rel="noopener">토르의 인물도감 · 일주별 월별 인물도감</a>.</p>' +
+      '<p>수록 <b>' + fmt(TOTAL_PEOPLE) + '명</b>. 원문: <a href="https://m.blog.naver.com/taeyjn/224398871604" target="_blank" rel="noopener">토르의 인물도감 · 일주별 월별 인물도감</a>.</p>' +
       '</div></details>';
   }
 
@@ -1175,7 +1112,6 @@ var SAJU = (function () {
     else if(state.view === 'home') html = viewHome();
     else if(state.view === 'stem') html = viewStem();
     else if(state.view === 'juju') html = viewJuju();
-    else if(state.view === 'gaps') html = viewGaps();
     else if(state.view === 'my') html = viewMy();
     else html = viewHome();
     viewEl.innerHTML = html;
@@ -1198,7 +1134,6 @@ var SAJU = (function () {
     if(opts.stem !== undefined) state.stem = opts.stem;
     if(opts.juju !== undefined) state.juju = opts.juju;
     state.branch = opts.focus || null;
-    if(opts.emptyOnly !== undefined) state.emptyOnly = opts.emptyOnly;
     if(view !== 'home') state.returnView = view;
     state.q = '';
     if(qInput) qInput.value = '';
@@ -1247,26 +1182,20 @@ var SAJU = (function () {
     var t = ev.target.closest('[data-act]');
     if(!t) return;
     var act = t.getAttribute('data-act');
-    if(act === 'stem' || act === 'juju' || act === 'open-juju' || act === 'home' || act === 'tab-home' || act === 'gaps') state.fromMy = false;
+    if(act === 'stem' || act === 'juju' || act === 'open-juju' || act === 'home' || act === 'tab-home') state.fromMy = false;
     if(act === 'stem'){ closeSheet(); go('stem', { stem: t.getAttribute('data-stem') }); }
     else if(act === 'juju'){
       var nm = t.getAttribute('data-juju');
       var fj = JUJU[nm];
       closeSheet();
-      go('juju', { juju: nm, stem: fj.s, focus: t.getAttribute('data-focus') || undefined,
-        emptyOnly: t.getAttribute('data-empty') === '1' ? true : false });
+      go('juju', { juju: nm, stem: fj.s, focus: t.getAttribute('data-focus') || undefined });
     }
     else if(act === 'jump'){
       var b = t.getAttribute('data-branch');
       var el = document.getElementById('slot-' + b);
       if(el) el.scrollIntoView({ block:'center', behavior:'smooth' });
-      if(state.emptyOnly){
-        state.emptyOnly = false; render();
-        requestAnimationFrame(function(){ var e2 = document.getElementById('slot-' + b); if(e2) e2.scrollIntoView({block:'center'}); });
-      }
     }
     else if(act === 'home'){ closeSheet(); state.view = 'home'; state.q = ''; qInput.value = ''; render(); window.scrollTo({top:0}); }
-    else if(act === 'gaps'){ closeSheet(); go('gaps'); }
     else if(act === 'tab-home'){ closeSheet(); state.view = 'home'; state.q = ''; qInput.value = ''; render(); window.scrollTo({top:0}); }
     else if(act === 'tab-my'){ closeSheet(); state.view = 'my'; state.q = ''; qInput.value = ''; state.fromMy = false; render(); window.scrollTo({top:0}); }
     else if(act === 'find'){ state.my = computeMy(state.draft); writeBirth(state.draft); render(); }
@@ -1278,8 +1207,6 @@ var SAJU = (function () {
     }
     else if(act === 'yaja'){ state.yaja = !state.yaja; state.my = computeMy(state.draft); render(); }
     else if(act === 'reset-birth'){ clearBirth(); state.my = null; render(); }
-    else if(act === 'show-all'){ state.emptyOnly = false; render(); }
-    else if(act === 'show-empty'){ state.emptyOnly = true; render(); }
     else if(act === 'person'){ openPerson(t.getAttribute('data-juju'), t.getAttribute('data-branch'), Number(t.getAttribute('data-g'))); }
     else if(act === 'open-juju'){
       var jn = t.getAttribute('data-juju'), bb = t.getAttribute('data-branch');
@@ -1320,8 +1247,6 @@ var SAJU = (function () {
 
   /* ---------- boot ---------- */
   document.getElementById('statPeople').textContent = fmt(TOTAL_PEOPLE);
-  document.getElementById('statFilled').textContent = fmt(TOTAL_FILLED);
-  document.getElementById('statEmpty').textContent = fmt(720 - TOTAL_FILLED);
   (function seedToday(){
     var now = new Date();
     var key = now.getFullYear() * 1000 + (now.getMonth() + 1) * 40 + now.getDate();
